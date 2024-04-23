@@ -1,8 +1,51 @@
 (function () {
     "use strict";
     // 填写需要拦截接口的域名和接口名
-    const domain = "";
-    const requestUrl = "";
+    const domain = "admin.xiaoe-tech.com";
+    const requestUrl = "/xe.live.bff_b/manage/list/1.0.0";
+
+    // 分享快捷分享
+    function getShareBtn(requestData) {
+        const { code, data } = requestData;
+        if (code !== 0) return;
+        //自定义样式
+        let htmlStyle = document.createElement('style');
+        htmlStyle.innerHTML = `
+            .script-share-btn {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 4px;
+                border-radius: 4px;
+                color: white;
+                background-color: #EDB267;
+                position: absolute;
+                left: 0;
+                top: 0;
+                font-size: 12px;
+                cursor: pointer;
+                z-index: 2000;
+            }
+        `;
+        document.head.appendChild(htmlStyle);
+        setTimeout(() => {
+            for (let i = 0; i < data.live_list.length; i++) {
+                const tempItem = data.live_list[i];
+                let divBtnBox = `<div id="btn-${[i + data.live_list.length]}" class="script-share-btn">复制打开</div>`
+                const shareUrl = `https://${tempItem.app_id}.h5.xiaoeknow.com/v2/course/alive/${tempItem.id}?app_id=${tempItem.app_id}&alive_mode=${tempItem.alive_mode}&pro_id=&type=2`
+                document.getElementsByClassName("infoImgOptionsNew")[i + data.live_list.length].insertAdjacentHTML('afterBegin', divBtnBox);
+                const btnDom = document.getElementById(`btn-${[i + data.live_list.length]}`);
+                btnDom.addEventListener("click", () => {
+                    navigator.clipboard.writeText(shareUrl);
+                    btnDom.innerHTML = "复制成功";
+                    open(shareUrl);
+                    setTimeout(() => {
+                        btnDom.innerHTML = "复制打开";
+                    }, 1000);
+                })
+            }
+        }, 1000);
+    }
 
     // send的发送请求时劫持函数
     function sendCallback(xhr) {
@@ -13,7 +56,8 @@
                 const url = xhr.responseURL.split(domain)[1];
                 switch (url) {
                     case requestUrl:
-                        console.log("劫持返回值", xhr);
+                        // console.log("劫持返回值", xhr, navigator, xhr.response);
+                        getShareBtn(JSON.parse(xhr.response));
                         break;
 
                     default:
@@ -46,7 +90,6 @@
                     get: () => {
                         let result = getterResponse.call(xhr);
                         //这里可以修改result
-                        console.log("接口响应拦截数据1", result);
                         return result;
                     },
                 });
@@ -54,11 +97,6 @@
                     get: () => {
                         let result = getterResponseText.call(xhr);
                         //这里可以修改result
-                        result = JSON.stringify({
-                            code: 0,
-                            data: { live_list: [], total_count: 3000 },
-                        });
-                        console.log("接口响应拦截数据2", result);
                         return result;
                     },
                 });
