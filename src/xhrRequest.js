@@ -15,10 +15,10 @@
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                padding: 4px;
+                padding: 0 4px;
                 border-radius: 4px;
                 color: white;
-                background-color: #EDB267;
+                background-color: rgb(240 181 103 / 70%);
                 position: absolute;
                 left: 0;
                 top: 0;
