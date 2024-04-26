@@ -86,12 +86,13 @@ const AddHtml = ({
         .show-div {
             font-size: 20px;
             position: fixed;
-            bottom: 16px;
+            bottom: 66px;
             right: 16px;
             z-index: 200000;
             display: flex;
             flex-direction: column;
             align-items: center;
+            font-size: 12px;
         }
         .show-div #show-btn {
             display: flex;
