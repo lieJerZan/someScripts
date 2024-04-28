@@ -1,21 +1,21 @@
 // 随机颜色
 const getRandomColor = () => {
-    var letters = "0123456789ABCDEF";
-    var color = "#";
-    for (var i = 0; i < 6; i++) {
-        color += letters[Math.floor(Math.random() * 16)];
-    }
-    return color;
+  var letters = '0123456789ABCDEF';
+  var color = '#';
+  for (var i = 0; i < 6; i++) {
+    color += letters[Math.floor(Math.random() * 16)];
+  }
+  return color;
 };
 
 // 打开页面跳转方法
 const openUrl = (url, isOpen) => {
-    if (!isOpen) {
-        location.href = url;
-    } else {
-        open(url);
-    }
-}
+  if (!isOpen) {
+    location.href = url;
+  } else {
+    open(url);
+  }
+};
 
 /**
  * 一个通用的模板
@@ -32,27 +32,29 @@ const openUrl = (url, isOpen) => {
  * @param {function} cb 回调函数
  */
 const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }, cb = () => {}) => {
-    let show_html = html, html_box_style = style, all_html = "";
-    // 拼接盒子的元素标签
-    for(let i = 0; i < obj_arr.length; i++) {
-        all_html += `
+  let show_html = html,
+    html_box_style = style,
+    all_html = '';
+  // 拼接盒子的元素标签
+  for (let i = 0; i < obj_arr.length; i++) {
+    all_html += `
         <div id="item-${i}" class="label-div" style="background-color:${getRandomColor()}"">
             ${obj_arr[i].name}
         </div>
 
         `;
-    };
-    // 完全使用自定义
-    if (all_item_html) {
-        all_html = all_item_html;
-    };
-    // 拼接额外自定义标签
-    if (item_html) {
-        all_html += item_html;
-    };
-    // 如果没有html使用默认模板
-    if (!show_html) {
-        show_html = `
+  }
+  // 完全使用自定义
+  if (all_item_html) {
+    all_html = all_item_html;
+  }
+  // 拼接额外自定义标签
+  if (item_html) {
+    all_html += item_html;
+  }
+  // 如果没有html使用默认模板
+  if (!show_html) {
+    show_html = `
             <div class="show-div">
                 ctrl+enter
                 <div id="show-btn" style="background-color:${getRandomColor()}">open</div>
@@ -61,11 +63,11 @@ const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }, cb = () => 
                 </div>
             </div>
         `;
-    };
-    //自定义样式
-    let html_style = document.createElement("style");
-    // 设置 style 元素的 innerHTML 为你想要的 CSS 样式
-    html_style.innerHTML = `
+  }
+  //自定义样式
+  let html_style = document.createElement('style');
+  // 设置 style 元素的 innerHTML 为你想要的 CSS 样式
+  html_style.innerHTML = `
         .show-div {
             font-size: 20px;
             position: fixed;
@@ -134,39 +136,39 @@ const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }, cb = () => 
             -o-transition: all .4s ease !important;
         }
     `;
-    html_style.innerHTML += html_box_style;
-    let html_show_status = false;
-    document.head.appendChild(html_style);
-    document.body.insertAdjacentHTML("afterBegin", show_html);
-    // 操作开关按钮
-    if (!all_item_html) {
-        const btn_dom = document.getElementById("show-btn");
-        const scroll_dom = document.getElementById("show-box");
-        const handlerFun = (event) => {
-            html_show_status = !html_show_status;
-            scroll_dom.style.display = html_show_status === true ? "flex" : "none";
-            btn_dom.target.innerHTML = html_show_status === true ? "close" : "open";
-        }
-        document.body.addEventListener("keydown", (event) => {
-            // 按下ctrl和enter打开弹窗
-            if (event.ctrlKey && event.key === "Enter") {
-                handlerFun();
-            }
-        })
-        btn_dom.addEventListener("click", handlerFun);
+  html_style.innerHTML += html_box_style;
+  let html_show_status = false;
+  document.head.appendChild(html_style);
+  document.body.insertAdjacentHTML('afterBegin', show_html);
+  // 操作开关按钮
+  if (!all_item_html) {
+    const btn_dom = document.getElementById('show-btn');
+    const scroll_dom = document.getElementById('show-box');
+    const handlerFun = () => {
+      html_show_status = !html_show_status;
+      scroll_dom.style.display = html_show_status === true ? 'flex' : 'none';
+      btn_dom.innerHTML = html_show_status === true ? 'close' : 'open';
+    };
+    document.body.addEventListener('keydown', (event) => {
+      // 按下ctrl和enter打开弹窗
+      if (event.ctrlKey && event.key === 'Enter') {
+        handlerFun();
+      }
+    });
+    btn_dom.addEventListener('click', handlerFun);
+  }
+  // 异步调用回调，处理每一项的时间
+  setTimeout(() => {
+    // 如果使用了默认模板或者只是添加额外模板，只有默认的点击时间
+    if (!all_item_html || item_html) {
+      for (let i = 0; i < obj_arr.length; i++) {
+        document.getElementById(`item-${i}`).addEventListener('click', () => {
+          openUrl(obj_arr[i].path, obj_arr[i].open);
+        });
+      }
     }
-    // 异步调用回调，处理每一项的时间
-    setTimeout(() => {
-        // 如果使用了默认模板或者只是添加额外模板，只有默认的点击时间
-        if (!all_item_html || item_html) {
-            for (let i = 0; i < obj_arr.length; i++) {
-                document.getElementById(`item-${i}`).addEventListener("click", () => {
-                    openUrl(obj_arr[i].path, obj_arr[i].open);
-                });
-            }
-        }
-        cb();
-    }, 50);
+    cb();
+  }, 50);
 };
 
 export { getRandomColor, AddHtml, openUrl };

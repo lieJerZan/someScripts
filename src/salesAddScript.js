@@ -1,41 +1,41 @@
-import { AddHtml, getRandomColor } from "../utils/index";
+import { AddHtml, getRandomColor } from '../utils/index';
 const app_id = window.__app_id || window.APPID;
 
 // 标签类
 let obj_arr = [
-    {
-        name: "账号设置",
-        path: "https://admin.xiaoe-tech.com/t/account_auth#/accountDetail?page_type=0"
-    },
-    {
-        name: "店铺中控台",
-        path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales`,
-        open: true
-    }
+  {
+    name: '账号设置',
+    path: 'https://admin.xiaoe-tech.com/t/account_auth#/accountDetail?page_type=0'
+  },
+  {
+    name: '店铺中控台',
+    path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales`,
+    open: true
+  }
 ];
 // 输入类
 let input_arr = [
-    {
-        name: "进入中控台详情",
-        path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales#/detail?id=live_id`
-    },
-    {
-        name: "进入直播详情",
-        path: "https://admin.xiaoe-tech.com/t/live#/detail?id=live_id&tab=basicInfo"
-    }
-]
+  {
+    name: '进入中控台详情',
+    path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales#/detail?id=live_id`
+  },
+  {
+    name: '进入直播详情',
+    path: 'https://admin.xiaoe-tech.com/t/live#/detail?id=live_id&tab=basicInfo'
+  }
+];
 
 // 新增的输入类标签
-let item_html = "";
-for(let i = 0; i < input_arr.length; i++) {
-    item_html += `
+let item_html = '';
+for (let i = 0; i < input_arr.length; i++) {
+  item_html += `
     <div id="input-box-item-${i}" class="label-div" style="background-color:${getRandomColor()}"">
         ${input_arr[i].name}
         <input id="input-item-${i}" class="label-input" placeholder="请输入${input_arr[i].name.slice(2)}ID" />
     </div>
 
     `;
-};
+}
 // 样式
 let style = `
     .label-input {
@@ -52,20 +52,19 @@ let style = `
 `;
 
 // 回调函数
-const cb = function() {
-    for(let i = 0; i < input_arr.length; i++) {
-        const itemDom = document.getElementById(`input-item-${i}`);
-        itemDom.addEventListener("keydown", (e) => {
-            if (e.key !== "Enter") return;
-            if (itemDom.value.length <= 16) {
-                alert("请输入正确的直播间ID");
-                return;
-            }
-            const url = input_arr[i].path.replace(/live_id/g, itemDom.value);
-            open(url);
-        });
-    };
-}
-
+const cb = function () {
+  for (let i = 0; i < input_arr.length; i++) {
+    const itemDom = document.getElementById(`input-item-${i}`);
+    itemDom.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      if (itemDom.value.length <= 16) {
+        alert('请输入正确的直播间ID');
+        return;
+      }
+      const url = input_arr[i].path.replace(/live_id/g, itemDom.value);
+      open(url);
+    });
+  }
+};
 
 AddHtml({ obj_arr, item_html, style }, cb);
