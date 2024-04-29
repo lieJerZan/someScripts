@@ -12,7 +12,6 @@
 ### 目录结构
 
 ```
-.
 ├── dist                    // 编译产物
 ├── node_modules            // 项目依赖
 ├── src                     // 项目代码
@@ -22,6 +21,7 @@
 ├── .prettierrc
 ├── package.json
 ├── README.md
+├── tsconfig.json
 ├── webpack.config.js
 └── babel.config.js
 ```

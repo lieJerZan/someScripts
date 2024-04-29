@@ -5,7 +5,8 @@
   "main": "webpack.config.js",
   "scripts": {
     "clean": "rm -rf dist",
-    "build": "webpack --mode production"
+    "build": "webpack --mode production",
+    "ts": "ts-node"
   },
   "browserslist": [
     "last 10 Chrome versions",
@@ -16,7 +17,10 @@
   "devDependencies": {
     "@babel/core": "^7.24.4",
     "@babel/preset-env": "^7.24.4",
+    "@types/node": "^20.12.7",
     "babel-loader": "^9.1.3",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.4.5",
     "webpack": "^5.91.0"
   },
   "dependencies": {
