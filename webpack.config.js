@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 
 // 读取指定目录下的所有文件
 function getFiles(dir) {
@@ -21,6 +22,7 @@ module.exports = {
     path: path.resolve(__dirname, 'dist'),
     filename: '[name].js'
   },
+  plugins: [new CleanWebpackPlugin()],
   module: {
     rules: [
       {

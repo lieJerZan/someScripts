@@ -39,6 +39,7 @@ for (let i = 0; i < input_arr.length; i++) {
 // 样式
 let style = `
     .label-input {
+        width: 228px;
         margin-top: 4px;
         height: 32px;
         padding: 0 8px;
