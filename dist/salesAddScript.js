@@ -194,6 +194,14 @@ let obj_arr = [{
   name: '店铺中控台',
   path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales`,
   open: true
+}, {
+  name: 'cls登录',
+  path: `https://log.xiaoe-tools.com/`,
+  open: true
+}, {
+  name: '获取b端验证码',
+  path: `https://console.cloud.tencent.com/cls/search?hideLeftNav=true&hideTopNav=true&hideHeader=true&grammarVersion=lucene&region=ap-shanghai&topic_id=01e5e28b-8893-4b10-a68d-5fed22ecbd4e&queryBase64=cGFyYW1zOiJjb250ZW50IiBBTkQgKE5PVCB0YXJnZXRfdXJsOiJ4ZS5VY2xvdWQuc21zLnJlY29yZC5nZXQiIEFORCBwYXJhbXM6IjEzMzk5OTk5OTk5Iik&time=now-d,now`,
+  open: true
 }];
 // 输入类
 let input_arr = [{
