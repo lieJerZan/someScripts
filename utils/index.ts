@@ -9,7 +9,7 @@ const getRandomColor = (): string => {
 };
 
 // 打开页面跳转方法
-const openUrl = (url: string, isOpen: boolean) => {
+const openUrl = (url: string, isOpen: boolean): void => {
   if (!isOpen) {
     location.href = url;
   } else {
@@ -18,12 +18,6 @@ const openUrl = (url: string, isOpen: boolean) => {
 };
 
 // AddHtml函数类型声明
-interface ObjItem {
-  name: string;
-  path: string;
-  open?: boolean;
-  [key: string]: any; // 如果有其他key
-}
 interface AddHtmlProps {
   obj_arr: ObjItem[];
   html?: string;
@@ -186,4 +180,17 @@ const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }: AddHtmlProp
   }, 50);
 };
 
-export { getRandomColor, AddHtml, openUrl };
+/**
+ * 进行样式覆盖的方法
+ * @param {string} cssStyle 传入的是一整个样式的字符串
+ * 如："#show-box{ width:200px; height:200px; background:yellow; border:solid 2px black }"
+ */
+const insertCSS = (cssStyle: string): void => {
+  let style: HTMLStyleElement = document.createElement('style');
+  let theHead: HTMLElement = document.head || document.getElementsByTagName('head')[0];
+  // 挂载样式
+  style.appendChild(document.createTextNode(cssStyle));
+  theHead.appendChild(style);
+};
+
+export { getRandomColor, AddHtml, openUrl, insertCSS };
