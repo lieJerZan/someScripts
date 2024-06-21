@@ -1,8 +1,15 @@
+interface ObjItem {
+  name: string;
+  path: string;
+  open?: boolean;
+  [key: string]: any; // 如果有其他key
+}
 import { AddHtml, getRandomColor } from '../utils/index';
-const app_id = window.__app_id || window.APPID;
+
+const app_id: string = window.__app_id || window.APPID || '';
 
 // 标签类
-let obj_arr = [
+let obj_arr: ObjItem[] = [
   {
     name: '账号设置',
     path: 'https://admin.xiaoe-tech.com/t/account_auth#/accountDetail?page_type=0'
@@ -24,7 +31,7 @@ let obj_arr = [
   }
 ];
 // 输入类
-let input_arr = [
+let input_arr: ObjItem[] = [
   {
     name: '进入中控台详情',
     path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales#/detail?id=live_id`
@@ -36,7 +43,7 @@ let input_arr = [
 ];
 
 // 新增的输入类标签
-let item_html = '';
+let item_html: string = '';
 for (let i = 0; i < input_arr.length; i++) {
   item_html += `
     <div id="input-box-item-${i}" class="label-div" style="background-color:${getRandomColor()}"">
@@ -47,7 +54,7 @@ for (let i = 0; i < input_arr.length; i++) {
     `;
 }
 // 样式
-let style = `
+let style: string = `
     .label-input {
         width: 228px;
         margin-top: 4px;
@@ -63,10 +70,10 @@ let style = `
 `;
 
 // 回调函数
-const cb = function () {
+const cb = function (): void {
   for (let i = 0; i < input_arr.length; i++) {
-    const itemDom = document.getElementById(`input-item-${i}`);
-    itemDom.addEventListener('keydown', (e) => {
+    const itemDom: HTMLInputElement | null = document.getElementById(`input-item-${i}`) as HTMLInputElement;
+    itemDom.addEventListener('keydown', (e): void => {
       if (e.key !== 'Enter') return;
       if (itemDom.value.length <= 16) {
         alert('请输入正确的直播间ID');

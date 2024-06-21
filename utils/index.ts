@@ -1,5 +1,5 @@
 // 随机颜色
-const getRandomColor = () => {
+const getRandomColor = (): string => {
   var letters = '0123456789ABCDEF';
   var color = '#';
   for (var i = 0; i < 6; i++) {
@@ -9,7 +9,7 @@ const getRandomColor = () => {
 };
 
 // 打开页面跳转方法
-const openUrl = (url, isOpen) => {
+const openUrl = (url: string, isOpen: boolean) => {
   if (!isOpen) {
     location.href = url;
   } else {
@@ -17,6 +17,21 @@ const openUrl = (url, isOpen) => {
   }
 };
 
+// AddHtml函数类型声明
+interface ObjItem {
+  name: string;
+  path: string;
+  open?: boolean;
+  [key: string]: any; // 如果有其他key
+}
+interface AddHtmlProps {
+  obj_arr: ObjItem[];
+  html?: string;
+  style?: string;
+  item_html?: string;
+  all_item_html?: string;
+}
+type Callback = () => void;
 /**
  * 一个通用的模板
  * @param {Array} obj_arr 必须是一个数组对象，如： 
@@ -31,12 +46,12 @@ const openUrl = (url, isOpen) => {
  * @param {string} all_item_html 滚动盒子里面的所有标签
  * @param {function} cb 回调函数
  */
-const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }, cb = () => {}) => {
-  let show_html = html,
-    html_box_style = style,
-    all_html = '';
+const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }: AddHtmlProps, cb: Callback = () => {}): void => {
+  let show_html: string = html,
+    html_box_style: string = style,
+    all_html: string = '';
   // 拼接盒子的元素标签
-  for (let i = 0; i < obj_arr.length; i++) {
+  for (let i: number = 0; i < obj_arr.length; i++) {
     all_html += `
         <div id="item-${i}" class="label-div" style="background-color:${getRandomColor()}"">
             ${obj_arr[i].name}
@@ -65,7 +80,7 @@ const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }, cb = () => 
         `;
   }
   //自定义样式
-  let html_style = document.createElement('style');
+  let html_style: HTMLStyleElement = document.createElement('style');
   // 设置 style 元素的 innerHTML 为你想要的 CSS 样式
   html_style.innerHTML = `
         .show-div {
@@ -137,19 +152,19 @@ const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }, cb = () => 
         }
     `;
   html_style.innerHTML += html_box_style;
-  let html_show_status = false;
+  let html_show_status: boolean = false;
   document.head.appendChild(html_style);
-  document.body.insertAdjacentHTML('afterBegin', show_html);
+  document.body.insertAdjacentHTML('afterbegin', show_html);
   // 操作开关按钮
   if (!all_item_html) {
-    const btn_dom = document.getElementById('show-btn');
-    const scroll_dom = document.getElementById('show-box');
-    const handlerFun = () => {
+    const btn_dom: HTMLElement | null = document.getElementById('show-btn');
+    const scroll_dom: HTMLElement | null = document.getElementById('show-box');
+    const handlerFun = (): void => {
       html_show_status = !html_show_status;
       scroll_dom.style.display = html_show_status === true ? 'flex' : 'none';
       btn_dom.innerHTML = html_show_status === true ? 'close' : 'open';
     };
-    document.body.addEventListener('keydown', (event) => {
+    document.body.addEventListener('keydown', (event): void => {
       // 按下ctrl和enter打开弹窗
       if (event.ctrlKey && event.key === 'Enter') {
         handlerFun();
@@ -158,7 +173,7 @@ const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }, cb = () => 
     btn_dom.addEventListener('click', handlerFun);
   }
   // 异步调用回调，处理每一项的时间
-  setTimeout(() => {
+  setTimeout((): void => {
     // 如果使用了默认模板或者只是添加额外模板，只有默认的点击时间
     if (!all_item_html || item_html) {
       for (let i = 0; i < obj_arr.length; i++) {

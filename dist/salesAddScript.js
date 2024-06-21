@@ -2,29 +2,28 @@
 /******/ 	"use strict";
 var __webpack_exports__ = {};
 
-;// CONCATENATED MODULE: ./utils/index.js
+;// CONCATENATED MODULE: ./utils/index.ts
 // 随机颜色
-const getRandomColor = () => {
-  var letters = '0123456789ABCDEF';
-  var color = '#';
-  for (var i = 0; i < 6; i++) {
-    color += letters[Math.floor(Math.random() * 16)];
-  }
-  return color;
+var getRandomColor = function () {
+    var letters = '0123456789ABCDEF';
+    var color = '#';
+    for (var i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+    }
+    return color;
 };
-
 // 打开页面跳转方法
-const openUrl = (url, isOpen) => {
-  if (!isOpen) {
-    location.href = url;
-  } else {
-    open(url);
-  }
+var openUrl = function (url, isOpen) {
+    if (!isOpen) {
+        location.href = url;
+    }
+    else {
+        open(url);
+    }
 };
-
 /**
  * 一个通用的模板
- * @param {Array} obj_arr 必须是一个数组对象，如： 
+ * @param {Array} obj_arr 必须是一个数组对象，如：
  * {
         name: "账号设置",
         path: "https://admin.xiaoe-tech.com/t/account_auth#/accountDetail?page_type=0",
@@ -36,228 +35,132 @@ const openUrl = (url, isOpen) => {
  * @param {string} all_item_html 滚动盒子里面的所有标签
  * @param {function} cb 回调函数
  */
-const AddHtml = ({
-  obj_arr,
-  html,
-  style,
-  item_html,
-  all_item_html
-}, cb = () => {}) => {
-  let show_html = html,
-    html_box_style = style,
-    all_html = '';
-  // 拼接盒子的元素标签
-  for (let i = 0; i < obj_arr.length; i++) {
-    all_html += `
-        <div id="item-${i}" class="label-div" style="background-color:${getRandomColor()}"">
-            ${obj_arr[i].name}
-        </div>
-
-        `;
-  }
-  // 完全使用自定义
-  if (all_item_html) {
-    all_html = all_item_html;
-  }
-  // 拼接额外自定义标签
-  if (item_html) {
-    all_html += item_html;
-  }
-  // 如果没有html使用默认模板
-  if (!show_html) {
-    show_html = `
-            <div class="show-div">
-                ctrl+enter
-                <div id="show-btn" style="background-color:${getRandomColor()}">open</div>
-                <div id="show-box">
-                    ${all_html}
-                </div>
-            </div>
-        `;
-  }
-  //自定义样式
-  let html_style = document.createElement('style');
-  // 设置 style 元素的 innerHTML 为你想要的 CSS 样式
-  html_style.innerHTML = `
-        .show-div {
-            font-size: 20px;
-            position: fixed;
-            bottom: 66px;
-            right: 16px;
-            z-index: 200000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-size: 12px;
-        }
-        .show-div #show-btn {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 12px;
-            width: 50px;
-            height: 24px;
-            cursor: pointer;
-            margin-bottom: 12px;
-            border-radius: 8px
-        }
-        .show-div #show-box {
-            display: none;
-            flex-direction: column;
-            max-height: 500px;
-            overflow-y: overlay;
-        }
-        .show-div .label-div {
-            display: inline-flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 6px;
-            color: white;
-            min-width: 72px;
-            min-height: 48px;
-            border-radius: 12px;
-            text-decoration: none;
-            margin-bottom: 12px;
-            cursor: pointer;
-        }
-        /* 滚动条 */
-        .show-div ::-webkit-scrollbar {
-            width: 6px !important;
-            height: 6px !important;
-            background-color: rgba(0,0,0,0) !important;
-        }
-    
-        .show-div :hover::-webkit-scrollbar-thumb {
-            border-radius:3px !important;
-            background-color: #E5E5E5 !important;
-            transition: all .4s ease !important;
-            -moz-transition: all .4s ease !important;
-            -webkit-transition: all .4s ease !important;
-            -o-transition: all .4s ease !important;
-        }
-    
-        .show-div ::-webkit-scrollbar-thumb:hover {
-            border-radius: 3px !important;
-            background-color: #999999 !important;
-            transition: all .4s ease !important;
-            -moz-transition: all .4s ease !important;
-            -webkit-transition: all .4s ease !important;
-            -o-transition: all .4s ease !important;
-        }
-    `;
-  html_style.innerHTML += html_box_style;
-  let html_show_status = false;
-  document.head.appendChild(html_style);
-  document.body.insertAdjacentHTML('afterBegin', show_html);
-  // 操作开关按钮
-  if (!all_item_html) {
-    const btn_dom = document.getElementById('show-btn');
-    const scroll_dom = document.getElementById('show-box');
-    const handlerFun = () => {
-      html_show_status = !html_show_status;
-      scroll_dom.style.display = html_show_status === true ? 'flex' : 'none';
-      btn_dom.innerHTML = html_show_status === true ? 'close' : 'open';
-    };
-    document.body.addEventListener('keydown', event => {
-      // 按下ctrl和enter打开弹窗
-      if (event.ctrlKey && event.key === 'Enter') {
-        handlerFun();
-      }
-    });
-    btn_dom.addEventListener('click', handlerFun);
-  }
-  // 异步调用回调，处理每一项的时间
-  setTimeout(() => {
-    // 如果使用了默认模板或者只是添加额外模板，只有默认的点击时间
-    if (!all_item_html || item_html) {
-      for (let i = 0; i < obj_arr.length; i++) {
-        document.getElementById(`item-${i}`).addEventListener('click', () => {
-          openUrl(obj_arr[i].path, obj_arr[i].open);
-        });
-      }
+var AddHtml = function (_a, cb) {
+    var obj_arr = _a.obj_arr, html = _a.html, style = _a.style, item_html = _a.item_html, all_item_html = _a.all_item_html;
+    if (cb === void 0) { cb = function () { }; }
+    var show_html = html, html_box_style = style, all_html = '';
+    // 拼接盒子的元素标签
+    for (var i = 0; i < obj_arr.length; i++) {
+        all_html += "\n        <div id=\"item-".concat(i, "\" class=\"label-div\" style=\"background-color:").concat(getRandomColor(), "\"\">\n            ").concat(obj_arr[i].name, "\n        </div>\n\n        ");
     }
-    cb();
-  }, 50);
+    // 完全使用自定义
+    if (all_item_html) {
+        all_html = all_item_html;
+    }
+    // 拼接额外自定义标签
+    if (item_html) {
+        all_html += item_html;
+    }
+    // 如果没有html使用默认模板
+    if (!show_html) {
+        show_html = "\n            <div class=\"show-div\">\n                ctrl+enter\n                <div id=\"show-btn\" style=\"background-color:".concat(getRandomColor(), "\">open</div>\n                <div id=\"show-box\">\n                    ").concat(all_html, "\n                </div>\n            </div>\n        ");
+    }
+    //自定义样式
+    var html_style = document.createElement('style');
+    // 设置 style 元素的 innerHTML 为你想要的 CSS 样式
+    html_style.innerHTML = "\n        .show-div {\n            font-size: 20px;\n            position: fixed;\n            bottom: 66px;\n            right: 16px;\n            z-index: 200000;\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            font-size: 12px;\n        }\n        .show-div #show-btn {\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            color: white;\n            font-size: 12px;\n            width: 50px;\n            height: 24px;\n            cursor: pointer;\n            margin-bottom: 12px;\n            border-radius: 8px\n        }\n        .show-div #show-box {\n            display: none;\n            flex-direction: column;\n            max-height: 500px;\n            overflow-y: overlay;\n        }\n        .show-div .label-div {\n            display: inline-flex;\n            flex-direction: column;\n            justify-content: center;\n            align-items: center;\n            padding: 6px;\n            color: white;\n            min-width: 72px;\n            min-height: 48px;\n            border-radius: 12px;\n            text-decoration: none;\n            margin-bottom: 12px;\n            cursor: pointer;\n        }\n        /* \u6EDA\u52A8\u6761 */\n        .show-div ::-webkit-scrollbar {\n            width: 6px !important;\n            height: 6px !important;\n            background-color: rgba(0,0,0,0) !important;\n        }\n    \n        .show-div :hover::-webkit-scrollbar-thumb {\n            border-radius:3px !important;\n            background-color: #E5E5E5 !important;\n            transition: all .4s ease !important;\n            -moz-transition: all .4s ease !important;\n            -webkit-transition: all .4s ease !important;\n            -o-transition: all .4s ease !important;\n        }\n    \n        .show-div ::-webkit-scrollbar-thumb:hover {\n            border-radius: 3px !important;\n            background-color: #999999 !important;\n            transition: all .4s ease !important;\n            -moz-transition: all .4s ease !important;\n            -webkit-transition: all .4s ease !important;\n            -o-transition: all .4s ease !important;\n        }\n    ";
+    html_style.innerHTML += html_box_style;
+    var html_show_status = false;
+    document.head.appendChild(html_style);
+    document.body.insertAdjacentHTML('afterbegin', show_html);
+    // 操作开关按钮
+    if (!all_item_html) {
+        var btn_dom_1 = document.getElementById('show-btn');
+        var scroll_dom_1 = document.getElementById('show-box');
+        var handlerFun_1 = function () {
+            html_show_status = !html_show_status;
+            scroll_dom_1.style.display = html_show_status === true ? 'flex' : 'none';
+            btn_dom_1.innerHTML = html_show_status === true ? 'close' : 'open';
+        };
+        document.body.addEventListener('keydown', function (event) {
+            // 按下ctrl和enter打开弹窗
+            if (event.ctrlKey && event.key === 'Enter') {
+                handlerFun_1();
+            }
+        });
+        btn_dom_1.addEventListener('click', handlerFun_1);
+    }
+    // 异步调用回调，处理每一项的时间
+    setTimeout(function () {
+        // 如果使用了默认模板或者只是添加额外模板，只有默认的点击时间
+        if (!all_item_html || item_html) {
+            var _loop_1 = function (i) {
+                document.getElementById("item-".concat(i)).addEventListener('click', function () {
+                    openUrl(obj_arr[i].path, obj_arr[i].open);
+                });
+            };
+            for (var i = 0; i < obj_arr.length; i++) {
+                _loop_1(i);
+            }
+        }
+        cb();
+    }, 50);
 };
 
-;// CONCATENATED MODULE: ./src/salesAddScript.js
 
-const app_id = window.__app_id || window.APPID;
+;// CONCATENATED MODULE: ./src/salesAddScript.ts
 
+var app_id = window.__app_id || window.APPID || '';
 // 标签类
-let obj_arr = [{
-  name: '账号设置',
-  path: 'https://admin.xiaoe-tech.com/t/account_auth#/accountDetail?page_type=0'
-}, {
-  name: '店铺中控台',
-  path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales`,
-  open: true
-}, {
-  name: 'cls登录',
-  path: `https://log.xiaoe-tools.com/`,
-  open: true
-}, {
-  name: '获取b端验证码',
-  path: `https://console.cloud.tencent.com/cls/search?hideLeftNav=true&hideTopNav=true&hideHeader=true&grammarVersion=lucene&region=ap-shanghai&topic_id=01e5e28b-8893-4b10-a68d-5fed22ecbd4e&queryBase64=cGFyYW1zOiJjb250ZW50IiBBTkQgKE5PVCB0YXJnZXRfdXJsOiJ4ZS5VY2xvdWQuc21zLnJlY29yZC5nZXQiIEFORCBwYXJhbXM6IjEzMzk5OTk5OTk5Iik&time=now-d,now`,
-  open: true
-}];
+var obj_arr = [
+    {
+        name: '账号设置',
+        path: 'https://admin.xiaoe-tech.com/t/account_auth#/accountDetail?page_type=0'
+    },
+    {
+        name: '店铺中控台',
+        path: "https://".concat(app_id, ".h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales"),
+        open: true
+    },
+    {
+        name: 'cls登录',
+        path: "https://log.xiaoe-tools.com/",
+        open: true
+    },
+    {
+        name: '获取b端验证码',
+        path: "https://console.cloud.tencent.com/cls/search?hideLeftNav=true&hideTopNav=true&hideHeader=true&grammarVersion=lucene&region=ap-shanghai&topic_id=01e5e28b-8893-4b10-a68d-5fed22ecbd4e&queryBase64=cGFyYW1zOiJjb250ZW50IiBBTkQgKE5PVCB0YXJnZXRfdXJsOiJ4ZS5VY2xvdWQuc21zLnJlY29yZC5nZXQiIEFORCBwYXJhbXM6IjEzMzk5OTk5OTk5Iik&time=now-d,now",
+        open: true
+    }
+];
 // 输入类
-let input_arr = [{
-  name: '进入中控台详情',
-  path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales#/detail?id=live_id`
-}, {
-  name: '进入直播详情',
-  path: 'https://admin.xiaoe-tech.com/t/live#/detail?id=live_id&tab=basicInfo'
-}];
-
+var input_arr = [
+    {
+        name: '进入中控台详情',
+        path: "https://".concat(app_id, ".h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales#/detail?id=live_id")
+    },
+    {
+        name: '进入直播详情',
+        path: 'https://admin.xiaoe-tech.com/t/live#/detail?id=live_id&tab=basicInfo'
+    }
+];
 // 新增的输入类标签
-let item_html = '';
-for (let i = 0; i < input_arr.length; i++) {
-  item_html += `
-    <div id="input-box-item-${i}" class="label-div" style="background-color:${getRandomColor()}"">
-        ${input_arr[i].name}
-        <input id="input-item-${i}" class="label-input" placeholder="请输入${input_arr[i].name.slice(2)}ID" />
-    </div>
-
-    `;
+var item_html = '';
+for (var i = 0; i < input_arr.length; i++) {
+    item_html += "\n    <div id=\"input-box-item-".concat(i, "\" class=\"label-div\" style=\"background-color:").concat(getRandomColor(), "\"\">\n        ").concat(input_arr[i].name, "\n        <input id=\"input-item-").concat(i, "\" class=\"label-input\" placeholder=\"\u8BF7\u8F93\u5165").concat(input_arr[i].name.slice(2), "ID\" />\n    </div>\n\n    ");
 }
 // 样式
-let style = `
-    .label-input {
-        width: 228px;
-        margin-top: 4px;
-        height: 32px;
-        padding: 0 8px;
-        border: 1px solid #e5e5e5;
-        border-radius: 5px;
-        font-size: 14px;
-        color: #333;
-        outline: none;
-        box-sizing: border-box;
-    }
-`;
-
+var style = "\n    .label-input {\n        width: 228px;\n        margin-top: 4px;\n        height: 32px;\n        padding: 0 8px;\n        border: 1px solid #e5e5e5;\n        border-radius: 5px;\n        font-size: 14px;\n        color: #333;\n        outline: none;\n        box-sizing: border-box;\n    }\n";
 // 回调函数
-const cb = function () {
-  for (let i = 0; i < input_arr.length; i++) {
-    const itemDom = document.getElementById(`input-item-${i}`);
-    itemDom.addEventListener('keydown', e => {
-      if (e.key !== 'Enter') return;
-      if (itemDom.value.length <= 16) {
-        alert('请输入正确的直播间ID');
-        return;
-      }
-      const url = input_arr[i].path.replace(/live_id/g, itemDom.value);
-      open(url);
-    });
-  }
+var cb = function () {
+    var _loop_1 = function (i) {
+        var itemDom = document.getElementById("input-item-".concat(i));
+        itemDom.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter')
+                return;
+            if (itemDom.value.length <= 16) {
+                alert('请输入正确的直播间ID');
+                return;
+            }
+            var url = input_arr[i].path.replace(/live_id/g, itemDom.value);
+            open(url);
+        });
+    };
+    for (var i = 0; i < input_arr.length; i++) {
+        _loop_1(i);
+    }
 };
-AddHtml({
-  obj_arr,
-  item_html,
-  style
-}, cb);
+AddHtml({ obj_arr: obj_arr, item_html: item_html, style: style }, cb);
+
 /******/ })()
 ;
