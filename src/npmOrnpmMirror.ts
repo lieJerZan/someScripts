@@ -1,6 +1,6 @@
 import { AddHtml } from '../utils/index';
 // 标签类
-let obj_arr = [
+const obj_arr: ObjItem[] = [
   {
     name: 'xiaoe_mp_npm(npm)',
     path: 'https://www.npmjs.com/package/xiaoe_mp_npm'

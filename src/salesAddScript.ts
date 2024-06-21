@@ -1,15 +1,9 @@
-interface ObjItem {
-  name: string;
-  path: string;
-  open?: boolean;
-  [key: string]: any; // 如果有其他key
-}
 import { AddHtml, getRandomColor } from '../utils/index';
 
 const app_id: string = window.__app_id || window.APPID || '';
 
 // 标签类
-let obj_arr: ObjItem[] = [
+const obj_arr: ObjItem[] = [
   {
     name: '账号设置',
     path: 'https://admin.xiaoe-tech.com/t/account_auth#/accountDetail?page_type=0'
@@ -31,7 +25,7 @@ let obj_arr: ObjItem[] = [
   }
 ];
 // 输入类
-let input_arr: ObjItem[] = [
+const input_arr: ObjItem[] = [
   {
     name: '进入中控台详情',
     path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales#/detail?id=live_id`

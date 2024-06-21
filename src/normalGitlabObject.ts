@@ -1,15 +1,8 @@
-interface ObjItem {
-  name: string;
-  path: string;
-  open?: boolean;
-  [key: string]: any;
-}
-
 import { AddHtml } from '../utils/index';
 
 const baseUrl: string = 'https://talkcheap.xiaoeknow.com';
 
-let obj_arr: ObjItem[] = [
+const obj_arr: ObjItem[] = [
   {
     name: 'live-h5',
     path: `${baseUrl}/AliveDev/LiveFE/live-h5`

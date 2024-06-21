@@ -3,3 +3,10 @@ interface Window {
   __app_id?: string;
   APPID?: string;
 }
+
+interface ObjItem {
+  name: string;
+  path: string;
+  open?: boolean;
+  [key: string]: any;
+}
