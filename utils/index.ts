@@ -43,15 +43,23 @@ type Callback = () => void;
 const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }: AddHtmlProps, cb: Callback = () => {}): void => {
   let show_html: string = html,
     html_box_style: string = style,
+    btn_box_style: string = '',
     all_html: string = '';
   // 拼接盒子的元素标签
   for (let i: number = 0; i < obj_arr.length; i++) {
     all_html += `
-        <div id="item-${i}" class="label-div" style="background-color:${getRandomColor()}"">
-            ${obj_arr[i].name}
+        <div id="item-${i}" class="label-div" style="background-color:${getRandomColor()}"">${obj_arr[i].name}
+            <div>${obj_arr[i].name}</div>
         </div>
 
         `;
+    const color: string = getRandomColor();
+    btn_box_style += `
+    .show-div #item-${i} div {
+        background: linear-gradient(to right, ${color}, ${color}) no-repeat left center;
+        background-size: 0 100%;
+    }
+    `;
   }
   // 完全使用自定义
   if (all_item_html) {
@@ -119,6 +127,24 @@ const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }: AddHtmlProp
             text-decoration: none;
             margin-bottom: 12px;
             cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+        .show-div .label-div div {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background-size 0.5s;
+        }
+        ${btn_box_style}
+        .show-div #show-box .label-div div:hover {
+            background-size: 100% 100%;
         }
         /* 滚动条 */
         .show-div ::-webkit-scrollbar {
