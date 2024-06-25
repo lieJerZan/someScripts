@@ -137,6 +137,10 @@ var obj_arr = [
         path: "".concat(baseUrl, "/AliveDev/LiveFE/live-pc")
     },
     {
+        name: 'live_pc_client',
+        path: "".concat(baseUrl, "/AliveDev/live_pc_client")
+    },
+    {
         name: 'live-mp',
         path: "".concat(baseUrl, "/AliveDev/LiveFE/live-mp")
     },

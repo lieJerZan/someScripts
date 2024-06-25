@@ -24,6 +24,10 @@ const obj_arr: ObjItem[] = [
     path: `${baseUrl}/AliveDev/LiveFE/live-pc`
   },
   {
+    name: 'live_pc_client',
+    path: `${baseUrl}/AliveDev/live_pc_client`
+  },
+  {
     name: 'live-mp',
     path: `${baseUrl}/AliveDev/LiveFE/live-mp`
   },
