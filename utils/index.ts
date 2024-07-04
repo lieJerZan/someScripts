@@ -140,11 +140,35 @@ const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }: AddHtmlProp
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: background-size 0.5s;
+            transition: all 1s;
+            background-size: 0% 100%;
+            background-position-x: left;
         }
         ${btn_box_style}
         .show-div #show-box .label-div div:hover {
-            background-size: 100% 100%;
+            -webkit-animation: btnAnimation 1s infinite;
+        }
+        @-webkit-keyframes btnAnimation{
+            0%{
+              background-size: 0% 100%;
+              background-position-x: left;
+            }
+            49.9%{
+              background-size: 100% 100%;
+              background-position-x: left;
+            }
+            50%{
+              background-size: 100% 100%;
+              background-position-x: right;
+            }
+            99.9%{
+              background-size: 0% 100%;
+              background-position-x: right;
+            }
+            100%{
+              background-size: 0% 100%;
+              background-position-x: left;
+            }
         }
         /* 滚动条 */
         .show-div ::-webkit-scrollbar {
