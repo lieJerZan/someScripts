@@ -14,13 +14,8 @@ const obj_arr: ObjItem[] = [
     open: true
   },
   {
-    name: 'cls登录',
-    path: `https://log.xiaoe-tools.com/`,
-    open: true
-  },
-  {
     name: '获取b端验证码',
-    path: `https://console.cloud.tencent.com/cls/search?hideLeftNav=true&hideTopNav=true&hideHeader=true&grammarVersion=lucene&region=ap-shanghai&topic_id=01e5e28b-8893-4b10-a68d-5fed22ecbd4e&queryBase64=cGFyYW1zOiJjb250ZW50IiBBTkQgKE5PVCB0YXJnZXRfdXJsOiJ4ZS5VY2xvdWQuc21zLnJlY29yZC5nZXQiIEFORCBwYXJhbXM6IjEzMzk5OTk5OTk5Iik&time=now-d,now`,
+    path: `https://ops.xiaoe-tools.com/#/log/index?deploy_env=pro&provider=volce&topicId=d91bfc08-adb6-4a71-b741-e8d2eb7dac00&query=params%3A%22content%22%20AND%20%28NOT%20target_url%3A%22xe.Ucloud.sms.record.get%22%20AND%20params%3A%2213388888888%22%29&time=now-10m,now`,
     open: true
   }
 ];

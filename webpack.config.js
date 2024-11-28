@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
+const TerserPlugin = require('terser-webpack-plugin');
 
 // 读取指定目录下的所有文件
 function getFiles(dir) {
@@ -17,6 +18,7 @@ function getFiles(dir) {
 const entryName = getFiles('./src');
 
 module.exports = {
+  mode: 'none', // 使用 "none" 模式，确保代码不被压缩
   entry: { ...entryName },
   output: {
     path: path.resolve(__dirname, 'dist'),
@@ -34,7 +36,10 @@ module.exports = {
         test: /\.js$/,
         exclude: /node_modules/,
         use: {
-          loader: 'babel-loader'
+          loader: 'babel-loader',
+          options: {
+            comments: false // 禁用 Babel 注释生成
+          }
         }
       }
     ]
@@ -43,7 +48,19 @@ module.exports = {
     extensions: ['.tsx', '.ts', '.js']
   },
   optimization: {
-    minimize: false, // 设置为false来关闭代码丑化
-    minimizer: [] // 清空minimizer数组，移除所有的丑化插件
+    minimize: true, // 设置为false来关闭代码丑化
+    minimizer: [
+      new TerserPlugin({
+        terserOptions: {
+          compress: false, // 禁用压缩
+          mangle: false, // 禁用变量混淆
+          format: {
+            beautify: true, // 保持代码格式化
+            comments: false // 删除所有注释
+          }
+        },
+        extractComments: false // 防止提取注释到单独的文件
+      })
+    ] // 清空minimizer数组，移除所有的丑化插件
   }
 };
