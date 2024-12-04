@@ -1,5 +1,4 @@
 (function() {
-    var __webpack_exports__ = {};
     var fnTimer = null;
     fnTimer = setInterval((function() {
         var dom_arr = document.querySelectorAll(".hide-style");

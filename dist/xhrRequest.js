@@ -1,5 +1,4 @@
 (function() {
-    var __webpack_exports__ = {};
     (function() {
         "use strict";
         var domain = "admin.xiaoe-tech.com";

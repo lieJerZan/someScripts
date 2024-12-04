@@ -1,6 +1,5 @@
 (function() {
     "use strict";
-    var __webpack_exports__ = {};
     var requestMethod = function(url, params, method, headers) {
         if (url === void 0) {
             url = "";
@@ -20,7 +19,7 @@
             fetch(url, {
                 method: method,
                 headers: headers,
-                body: JSON.stringify(params)
+                body: params
             }).then((function(response) {
                 return response.json();
             })).then((function(data) {

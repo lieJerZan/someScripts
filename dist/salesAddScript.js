@@ -1,6 +1,5 @@
 (function() {
     "use strict";
-    var __webpack_exports__ = {};
     var getRandomColor = function() {
         var letters = "0123456789ABCDEF";
         var color = "#";
