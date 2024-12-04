@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
+const use_analyzer = (process.env.USE_ANALYZER || '').trim(); // 是否使用包分析
 
 // 读取指定目录下的所有文件
 function getFiles(dir) {
@@ -17,6 +18,16 @@ function getFiles(dir) {
 }
 const entryName = getFiles('./src');
 
+const plugins = [new CleanWebpackPlugin()];
+// 包分析插件
+if (use_analyzer === 'true') {
+  const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
+  plugins.push(
+    new BundleAnalyzerPlugin({
+      analyzerPort: 3121
+    })
+  );
+}
 module.exports = {
   mode: 'none', // 使用 "none" 模式，确保代码不被压缩
   entry: { ...entryName },
@@ -24,7 +35,7 @@ module.exports = {
     path: path.resolve(__dirname, 'dist'),
     filename: '[name].js'
   },
-  plugins: [new CleanWebpackPlugin()],
+  plugins,
   module: {
     rules: [
       {
