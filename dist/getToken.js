@@ -79,7 +79,7 @@
                 var routerUrl = (url === null || url === void 0 ? void 0 : url.includes("?")) ? url.split("?")[0] : url;
                 switch (routerUrl) {
                   case requestUrl:
-                    cb();
+                    cb(xhr);
                     break;
 
                   default:
@@ -105,7 +105,8 @@
         };
         var oldSend = function() {};
         oldSend = XMLHttpRequest.prototype.send;
-        XMLHttpRequest.prototype.send = function() {
+        XMLHttpRequest.prototype.send = function(body) {
+            this.requestBody = body;
             if (xhrCallbacks) {
                 xhrCallbacks(this);
             }

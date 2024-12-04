@@ -1,5 +1,5 @@
 // send的发送请求时劫持函数
-const sendCallback = (xhr: XMLHttpRequest, domain: string = '', requestUrl: string = '', cb = (): void => {}): void => {
+const sendCallback = (xhr: XMLHttpRequestWithBody, domain: string = '', requestUrl: string = '', cb: (xhr: XMLHttpRequestWithBody) => void = () => {}): void => {
   //调用劫持函数，填入一个function的回调函数
   //回调函数监听了对xhr调用了监听load状态，并且在触发的时候再次调用一个function，进行一些数据的劫持以及修改
   xhr.addEventListener('load', function () {
@@ -8,8 +8,7 @@ const sendCallback = (xhr: XMLHttpRequest, domain: string = '', requestUrl: stri
       const routerUrl = url?.includes('?') ? url.split('?')[0] : url;
       switch (routerUrl) {
         case requestUrl:
-          // console.log("劫持返回值", xhr, navigator, xhr.response);
-          cb();
+          cb(xhr);
           break;
 
         default:
@@ -24,16 +23,18 @@ const sendCallback = (xhr: XMLHttpRequest, domain: string = '', requestUrl: stri
 };
 
 // 做接口数据劫持
-let xhrCallbacks: ((xhr: XMLHttpRequest) => void) | null = null;
-const addXMLRequestCallback = (domain: string = '', requestUrl: string = '', cb = (): void => {}) => {
-  xhrCallbacks = (xhr: XMLHttpRequest) => {
+let xhrCallbacks: ((xhr: XMLHttpRequestWithBody) => void) | null = null;
+const addXMLRequestCallback = (domain: string = '', requestUrl: string = '', cb: (xhr: XMLHttpRequestWithBody) => void = () => {}) => {
+  xhrCallbacks = (xhr: XMLHttpRequestWithBody) => {
     sendCallback(xhr, domain, requestUrl, cb);
   };
   // send拦截
   let oldSend = (): void => {};
   //获取xhr的send函数，并对其进行劫持
   oldSend = XMLHttpRequest.prototype.send;
-  XMLHttpRequest.prototype.send = function () {
+  XMLHttpRequest.prototype.send = function (body) {
+    // 把请求参数劫持并赋值到xhr原型上
+    this.requestBody = body;
     // 调用存储的回调函数
     if (xhrCallbacks) {
       xhrCallbacks(this);

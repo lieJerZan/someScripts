@@ -77,6 +77,56 @@
         style.appendChild(document.createTextNode(cssStyle));
         theHead.appendChild(style);
     };
+    var sendCallback = function(xhr, domain, requestUrl, cb) {
+        if (domain === void 0) {
+            domain = "";
+        }
+        if (requestUrl === void 0) {
+            requestUrl = "";
+        }
+        if (cb === void 0) {
+            cb = function() {};
+        }
+        xhr.addEventListener("load", (function() {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var url = xhr.responseURL.split(domain)[1];
+                var routerUrl = (url === null || url === void 0 ? void 0 : url.includes("?")) ? url.split("?")[0] : url;
+                switch (routerUrl) {
+                  case requestUrl:
+                    cb(xhr);
+                    break;
+
+                  default:
+                    break;
+                }
+            }
+        }));
+        xhr.addEventListener("progress", (function() {}));
+    };
+    var xhrCallbacks = null;
+    var addXMLRequestCallback = function(domain, requestUrl, cb) {
+        if (domain === void 0) {
+            domain = "";
+        }
+        if (requestUrl === void 0) {
+            requestUrl = "";
+        }
+        if (cb === void 0) {
+            cb = function() {};
+        }
+        xhrCallbacks = function(xhr) {
+            sendCallback(xhr, domain, requestUrl, cb);
+        };
+        var oldSend = function() {};
+        oldSend = XMLHttpRequest.prototype.send;
+        XMLHttpRequest.prototype.send = function(body) {
+            this.requestBody = body;
+            if (xhrCallbacks) {
+                xhrCallbacks(this);
+            }
+            oldSend.apply(this, arguments);
+        };
+    };
     var app_id = window.__app_id || window.APPID || "";
     var obj_arr = [ {
         name: "账号设置",
@@ -119,9 +169,28 @@
             _loop_1(i);
         }
     };
+    var getCurrentSalesItem = function() {
+        var url = window.location.href;
+        if (url.includes("/live") && url.includes("id=")) {
+            var liveId = url.match(/[?&]id=(l_.*?)(&|$)/)[1];
+            var salesItem = {
+                name: "当前中控台直播间",
+                path: "https://".concat(app_id, ".h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales#/detail?id=").concat(liveId),
+                open: true
+            };
+            obj_arr.push(salesItem);
+        }
+    };
+    getCurrentSalesItem();
     AddHtml({
         obj_arr: obj_arr,
         item_html: item_html,
         style: style
     }, cb);
+    addXMLRequestCallback("https://captcha.xiaoeknow.com", "/api/get_sms_code", (function(xhr) {
+        var arrItem = obj_arr.find((function(item) {
+            return item.name === "获取b端验证码";
+        }));
+        arrItem.path = arrItem.path.replace(/13388888888/g, JSON.parse(xhr.requestBody).phone);
+    }));
 })();

@@ -10,3 +10,7 @@ interface ObjItem {
   open?: boolean;
   [key: string]: any;
 }
+
+interface XMLHttpRequestWithBody extends XMLHttpRequest {
+  requestBody?: string; // 定义一个可选属性
+}

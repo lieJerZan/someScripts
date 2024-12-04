@@ -1,4 +1,5 @@
 import { AddHtml, getRandomColor } from '../utils/index';
+import { addXMLRequestCallback } from '../utils/sendInterception';
 
 const app_id: string = window.__app_id || window.APPID || '';
 
@@ -74,4 +75,24 @@ const cb = function (): void {
   }
 };
 
+// 获取当前中控台直播间项
+const getCurrentSalesItem = () => {
+  const url = window.location.href;
+  if (url.includes('/live') && url.includes('id=')) {
+    const liveId = url.match(/[?&]id=(l_.*?)(&|$)/)[1];
+    const salesItem = {
+      name: '当前中控台直播间',
+      path: `https://${app_id}.h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales#/detail?id=${liveId}`,
+      open: true
+    };
+    obj_arr.push(salesItem);
+  }
+};
+getCurrentSalesItem();
 AddHtml({ obj_arr, item_html, style }, cb);
+// 监听获取b端验证码手机号
+addXMLRequestCallback('https://captcha.xiaoeknow.com', '/api/get_sms_code', (xhr: XMLHttpRequestWithBody): void => {
+  // 替换链接上的手机号
+  const arrItem = obj_arr.find((item) => item.name === '获取b端验证码');
+  arrItem.path = arrItem.path.replace(/13388888888/g, JSON.parse(xhr.requestBody).phone);
+});
