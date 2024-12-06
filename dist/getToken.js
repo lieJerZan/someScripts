@@ -1,36 +1,5 @@
 (function() {
     "use strict";
-    var requestMethod = function(url, params, method, headers) {
-        if (url === void 0) {
-            url = "";
-        }
-        if (params === void 0) {
-            params = {};
-        }
-        if (method === void 0) {
-            method = "POST";
-        }
-        if (headers === void 0) {
-            headers = {
-                "Content-Type": "application/json"
-            };
-        }
-        return new Promise((function(resolve, reject) {
-            fetch(url, {
-                method: method,
-                headers: headers,
-                body: params
-            }).then((function(response) {
-                return response.json();
-            })).then((function(data) {
-                resolve(data);
-                console.error("POST 请求成功:", data);
-            })).catch((function(error) {
-                reject(error);
-                console.error("POST 请求失败:", error);
-            }));
-        }));
-    };
     var gmRequestMethod = function(url, params, method, headers) {
         if (url === void 0) {
             url = "";

@@ -59,9 +59,11 @@
         setTimeout((function() {
             if (!all_item_html || item_html) {
                 var _loop_1 = function(i) {
-                    document.getElementById("item-".concat(i)).addEventListener("click", (function() {
-                        openUrl(obj_arr[i].path, obj_arr[i].open);
-                    }));
+                    if (obj_arr[i].path) {
+                        document.getElementById("item-".concat(i)).addEventListener("click", (function() {
+                            openUrl(obj_arr[i].path, obj_arr[i].open);
+                        }));
+                    }
                 };
                 for (var i = 0; i < obj_arr.length; i++) {
                     _loop_1(i);

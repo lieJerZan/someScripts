@@ -3,6 +3,7 @@
   "description": "只是一些个人使用来提高开发效率的脚本",
   "version": "1.0.0",
   "main": "webpack.config.js",
+  "sideEffects": false,
   "scripts": {
     "clean": "rm -rf dist",
     "build": "webpack --mode production",

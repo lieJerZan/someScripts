@@ -4,21 +4,23 @@ const addToastStyles = () => {
   style.innerHTML = `
     .gm-toast {
       position: fixed;
-      top: 10vh;
+      top: 0;
       left: 50%;
       transform: translateX(-50%);
       background-color: rgba(0, 0, 0, 0.7);
-      color: white;
+      color: #fff;
       padding: 10px 20px;
       border-radius: 5px;
       font-size: 14px;
       box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
       z-index: 9999;
       opacity: 0;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+      transition: all 0.3s ease, transform 0.3s ease;
     }
     .gm-toast.show {
       opacity: 1;
+      top: 10vh;
       transform: translate(-50%, 0);
     }
   `;

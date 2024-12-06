@@ -221,9 +221,12 @@ const AddHtml = ({ obj_arr, html, style, item_html, all_item_html }: AddHtmlProp
     // 如果使用了默认模板或者只是添加额外模板，只有默认的点击时间
     if (!all_item_html || item_html) {
       for (let i = 0; i < obj_arr.length; i++) {
-        document.getElementById(`item-${i}`).addEventListener('click', () => {
-          openUrl(obj_arr[i].path, obj_arr[i].open);
-        });
+        // 有链接才添加点击事件
+        if (obj_arr[i].path) {
+          document.getElementById(`item-${i}`).addEventListener('click', () => {
+            openUrl(obj_arr[i].path, obj_arr[i].open);
+          });
+        }
       }
     }
     cb();

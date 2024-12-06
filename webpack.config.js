@@ -59,6 +59,7 @@ module.exports = {
     extensions: ['.tsx', '.ts', '.js']
   },
   optimization: {
+    usedExports: true, // 启用 Tree-shaking
     minimize: true, // 设置为false来关闭代码丑化
     minimizer: [
       new TerserPlugin({

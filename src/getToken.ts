@@ -1,7 +1,7 @@
 //  油猴规则及依赖
 // @name         获取token信息
 // @namespace    http://tampermonkey.net/
-// @version      2024-07-24
+// @version      1.0.0
 // @description  简单添加showVconsole的标识
 // @author       You
 // @match        *://*.h5.xiaoeknow.com/v2/course/alive/*
@@ -12,7 +12,7 @@
 // @grant        GM_xmlhttpRequest
 // @grant        unsafeWindow
 
-import { gmRequestMethod } from '../utils/fetchRequest';
+import { gmRequestMethod } from '../utils/gmRequest';
 import { addXMLRequestCallback } from '../utils/sendInterception';
 declare var unsafeWindow: any; // 油猴脚本下的window对象
 

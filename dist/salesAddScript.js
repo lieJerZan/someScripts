@@ -59,9 +59,11 @@
         setTimeout((function() {
             if (!all_item_html || item_html) {
                 var _loop_1 = function(i) {
-                    document.getElementById("item-".concat(i)).addEventListener("click", (function() {
-                        openUrl(obj_arr[i].path, obj_arr[i].open);
-                    }));
+                    if (obj_arr[i].path) {
+                        document.getElementById("item-".concat(i)).addEventListener("click", (function() {
+                            openUrl(obj_arr[i].path, obj_arr[i].open);
+                        }));
+                    }
                 };
                 for (var i = 0; i < obj_arr.length; i++) {
                     _loop_1(i);
@@ -126,7 +128,89 @@
             oldSend.apply(this, arguments);
         };
     };
+    var requestMethod = function(url, params, method, headers) {
+        if (url === void 0) {
+            url = "";
+        }
+        if (params === void 0) {
+            params = {};
+        }
+        if (method === void 0) {
+            method = "POST";
+        }
+        if (headers === void 0) {
+            headers = {
+                "Content-Type": "application/json"
+            };
+        }
+        return new Promise((function(resolve, reject) {
+            fetch(url, {
+                method: method,
+                headers: headers,
+                body: params
+            }).then((function(response) {
+                return response.json();
+            })).then((function(data) {
+                resolve(data);
+                console.error("POST 请求成功:", data);
+            })).catch((function(error) {
+                reject(error);
+                console.error("POST 请求失败:", error);
+            }));
+        }));
+    };
+    var getFormData = function(target, targetKey) {
+        var formData = new FormData;
+        if (Array.isArray(target)) {
+            target.forEach((function(item, index) {
+                Object.entries(item).forEach((function(_a) {
+                    var key = _a[0], value = _a[1];
+                    if (Array.isArray(value)) {
+                        value.forEach((function(subValue, subIndex) {
+                            formData.append("".concat(targetKey, "[").concat(index, "][").concat(key, "][").concat(subIndex, "]"), subValue);
+                        }));
+                    } else if (value instanceof Object && !(value instanceof File)) {
+                        formData.append("".concat(targetKey, "[").concat(index, "][").concat(key, "]"), JSON.stringify(value));
+                    } else {
+                        formData.append("".concat(targetKey, "[").concat(index, "][").concat(key, "]"), value);
+                    }
+                }));
+            }));
+        } else {
+            Object.entries(target).forEach((function(_a) {
+                var key = _a[0], value = _a[1];
+                formData.append(key, value);
+            }));
+        }
+        return formData;
+    };
+    var addToastStyles = function() {
+        var style = document.createElement("style");
+        style.innerHTML = "\n    .gm-toast {\n      position: fixed;\n      top: 0;\n      left: 50%;\n      transform: translateX(-50%);\n      background-color: rgba(0, 0, 0, 0.7);\n      color: #fff;\n      padding: 10px 20px;\n      border-radius: 5px;\n      font-size: 14px;\n      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);\n      z-index: 9999;\n      opacity: 0;\n      white-space: nowrap;\n      transition: all 0.3s ease, transform 0.3s ease;\n    }\n    .gm-toast.show {\n      opacity: 1;\n      top: 10vh;\n      transform: translate(-50%, 0);\n    }\n  ";
+        document.head.appendChild(style);
+    };
+    var showToast = function(message, duration) {
+        if (duration === void 0) {
+            duration = 3e3;
+        }
+        var toast = document.createElement("div");
+        toast.className = "gm-toast";
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        window.getComputedStyle(toast).opacity;
+        toast.classList.add("show");
+        setTimeout((function() {
+            toast.classList.remove("show");
+            setTimeout((function() {
+                toast.remove();
+            }), 300);
+        }), duration);
+    };
+    addToastStyles();
+    var toast = showToast;
     var app_id = window.__app_id || window.APPID || "";
+    var url = window.location.href;
+    var liveId = "";
     var obj_arr = [ {
         name: "账号设置",
         path: "https://admin.xiaoe-tech.com/t/account_auth#/accountDetail?page_type=0"
@@ -146,41 +230,152 @@
         name: "进入直播详情",
         path: "https://admin.xiaoe-tech.com/t/live#/detail?id=live_id&tab=basicInfo"
     } ];
-    var item_html = "";
-    for (var i = 0; i < input_arr.length; i++) {
-        item_html += '\n    <div id="input-box-item-'.concat(i, '" class="label-div" style="background-color:').concat(getRandomColor(), '"">\n        ').concat(input_arr[i].name, '\n        <input id="input-item-').concat(i, '" class="label-input" placeholder="请输入').concat(input_arr[i].name.slice(2), 'ID" />\n    </div>\n\n    ');
-    }
-    var style = "\n    .label-input {\n        width: 228px;\n        margin-top: 4px;\n        height: 32px;\n        padding: 0 8px;\n        border: 1px solid #e5e5e5;\n        border-radius: 5px;\n        font-size: 14px;\n        color: #333;\n        outline: none;\n        box-sizing: border-box;\n    }\n";
-    var cb = function() {
-        var _loop_1 = function(i) {
-            var itemDom = document.getElementById("input-item-".concat(i));
-            itemDom.addEventListener("keydown", (function(e) {
-                if (e.key !== "Enter") return;
-                if (itemDom.value.length <= 16) {
-                    alert("请输入正确的直播间ID");
-                    return;
-                }
-                var url = input_arr[i].path.replace(/live_id/g, itemDom.value);
-                open(url);
-            }));
-        };
-        for (var i = 0; i < input_arr.length; i++) {
-            _loop_1(i);
-        }
-    };
-    var getCurrentSalesItem = function() {
-        var url = window.location.href;
+    var getShowItem = function() {
         if (url.includes("/live") && url.includes("id=")) {
-            var liveId = url.match(/[?&]id=(l_.*?)(&|$)/)[1];
+            liveId = url.match(/[?&]id=(l_.*?)(&|$)/)[1];
             var salesItem = {
                 name: "当前中控台直播间",
                 path: "https://".concat(app_id, ".h5.xiaoeknow.com/p/t/free/v1/live/live_sales/sales#/detail?id=").concat(liveId),
                 open: true
             };
             obj_arr.push(salesItem);
+            var guestItem = [ {
+                name: "添加讲师",
+                type: "addGuest"
+            }, {
+                name: "移除讲师",
+                type: "deleteGuest"
+            } ];
+            input_arr.push.apply(input_arr, guestItem);
         }
     };
-    getCurrentSalesItem();
+    getShowItem();
+    var item_html = "";
+    for (var i = 0; i < input_arr.length; i++) {
+        item_html += '\n    <div id="input-box-item-'.concat(i, '" class="label-div" style="background-color:').concat(getRandomColor(), '"">\n        ').concat(input_arr[i].name, '\n        <input id="input-item-').concat(i, '" class="label-input" placeholder="请输入').concat(input_arr[i].name.slice(2)).concat(input_arr[i].type ? "讲师昵称" : "ID", '" />\n    </div>\n\n    ');
+    }
+    var style = "\n    .label-input {\n        width: 228px;\n        margin-top: 4px;\n        height: 32px;\n        padding: 0 8px;\n        border: 1px solid #e5e5e5;\n        border-radius: 5px;\n        font-size: 14px;\n        color: #333;\n        outline: none;\n        box-sizing: border-box;\n    }\n";
+    var addGuest = function(searchName) {
+        var getParams = getFormData({
+            alive_id: liveId,
+            search: searchName,
+            page: "1"
+        });
+        requestMethod("https://admin.xiaoe-tech.com/alive_b/get_all_guest_list", getParams, "POST", {}).then((function(res) {
+            var code = res.code, searchData = res.data, msg = res.msg;
+            if (code === 0 && searchData.length > 0) {
+                var getGuestParams = getFormData({
+                    id: liveId
+                });
+                requestMethod("https://admin.xiaoe-tech.com/alive_b/get_added_guest_list", getGuestParams, "POST", {}).then((function(res) {
+                    var code = res.code, addedData = res.data, msg = res.msg;
+                    if (code === 0) {
+                        var searchGuestData = searchData.map((function(item) {
+                            var user_id = item.user_id, phone = item.phone, comment_name = item.comment_name, wx_nickname = item.wx_nickname;
+                            return {
+                                alive_id: liveId,
+                                role_name: "讲师",
+                                user_name: wx_nickname,
+                                comment_name: comment_name,
+                                user_id: user_id,
+                                is_can_exceptional: 1,
+                                role_type: 1,
+                                phone: phone,
+                                is_send_red_packet: 0,
+                                red_packet_amount: 0
+                            };
+                        }));
+                        addedData.push.apply(addedData, searchGuestData);
+                        var addedParams = getFormData(addedData, "params");
+                        addedParams.append("alive_id", liveId);
+                        requestMethod("https://admin.xiaoe-tech.com/alive_b/save_added_guest", addedParams, "POST", {}).then((function(res) {
+                            var code = res.code, msg = res.msg;
+                            if (code === 0) {
+                                toast("添加成功");
+                            } else {
+                                toast(msg || "添加失败");
+                            }
+                        }));
+                    } else {
+                        toast(msg || "获取已添加讲师列表失败");
+                    }
+                }));
+            } else {
+                toast(msg || searchData.length === 0 ? "店铺无该讲师，请自行邀请" : "获取讲师列表失败");
+            }
+        }));
+    };
+    var deleteGuest = function(searchName) {
+        var getParams = getFormData({
+            id: liveId
+        });
+        requestMethod("https://admin.xiaoe-tech.com/alive_b/get_added_guest_list", getParams, "POST", {}).then((function(res) {
+            var code = res.code, searchData = res.data, msg = res.msg;
+            if (code === 0) {
+                var deleteList_1 = searchData.filter((function(item) {
+                    return item.user_name.includes(searchName);
+                }));
+                if (deleteList_1.length === 0) toast("该直播间没有相关讲师可进行移除");
+                deleteList_1.forEach((function(item, index) {
+                    var user_id = item.user_id, id = item.id;
+                    var getGuestParams = getFormData({
+                        token: id,
+                        alive_id: liveId,
+                        user_id: user_id
+                    });
+                    requestMethod("https://admin.xiaoe-tech.com/alive_b/delete_added_guest", getGuestParams, "POST", {}).then((function(res) {
+                        var code = res.code, msg = res.msg;
+                        if (code === 0) {
+                            if (index === deleteList_1.length - 1) toast("移除成功");
+                        } else {
+                            toast(msg || "移除失败");
+                        }
+                    }));
+                }));
+            } else {
+                toast(msg || "获取讲师列表失败");
+            }
+        }));
+    };
+    var cb = function() {
+        var _a;
+        var handlerFunc = function(e, itemDom, arrItem) {
+            if (e instanceof KeyboardEvent) {
+                if (e.key && e.key !== "Enter") return;
+            }
+            if (arrItem.type === "addGuest") {
+                addGuest(itemDom.value);
+            } else if (arrItem.type === "deleteGuest") {
+                deleteGuest(itemDom.value);
+            } else {
+                if (itemDom.value.length <= 16) {
+                    alert("请输入正确的直播间ID");
+                    return;
+                }
+                var url_1 = arrItem.path.replace(/live_id/g, itemDom.value);
+                open(url_1);
+            }
+        };
+        var _loop_1 = function(i) {
+            var itemDom = document.getElementById("input-item-".concat(i));
+            var btnDom = document.getElementById("input-box-item-".concat(i));
+            if ((_a = input_arr[i].type) === null || _a === void 0 ? void 0 : _a.includes("Guest")) {
+                itemDom.value = "羽仔";
+            }
+            itemDom.addEventListener("keydown", (function(e) {
+                handlerFunc(e, itemDom, input_arr[i]);
+            }));
+            itemDom.addEventListener("click", (function(e) {
+                e.stopPropagation();
+            }));
+            btnDom.addEventListener("click", (function(e) {
+                handlerFunc(e, itemDom, input_arr[i]);
+            }));
+        };
+        for (var i = 0; i < input_arr.length; i++) {
+            _loop_1(i);
+        }
+    };
     AddHtml({
         obj_arr: obj_arr,
         item_html: item_html,

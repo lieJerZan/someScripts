@@ -6,7 +6,7 @@ interface Window {
 
 interface ObjItem {
   name: string;
-  path: string;
+  path?: string;
   open?: boolean;
   [key: string]: any;
 }
