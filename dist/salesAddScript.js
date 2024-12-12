@@ -1,5 +1,45 @@
 (function() {
     "use strict";
+    function debounce(func, wait) {
+        if (wait === void 0) {
+            wait = 200;
+        }
+        var timeout;
+        return function() {
+            var _this = this;
+            var args = [];
+            for (var _i = 0; _i < arguments.length; _i++) {
+                args[_i] = arguments[_i];
+            }
+            clearTimeout(timeout);
+            timeout = setTimeout((function() {
+                func.apply(_this, args);
+            }), wait);
+        };
+    }
+    var addToastStyles = function() {
+        var style = document.createElement("style");
+        style.innerHTML = "\n    .gm-toast {\n      position: fixed;\n      top: 0;\n      left: 50%;\n      transform: translateX(-50%);\n      background-color: rgba(0, 0, 0, 0.7);\n      color: #fff;\n      padding: 10px 20px;\n      border-radius: 5px;\n      font-size: 14px;\n      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);\n      z-index: 9999;\n      opacity: 0;\n      white-space: nowrap;\n      transition: all 0.3s ease, transform 0.3s ease;\n    }\n    .gm-toast.show {\n      opacity: 1;\n      top: 10vh;\n      transform: translate(-50%, 0);\n    }\n  ";
+        document.head.appendChild(style);
+    };
+    var showToast = function(message, duration) {
+        if (duration === void 0) {
+            duration = 3e3;
+        }
+        var toast = document.createElement("div");
+        toast.className = "gm-toast";
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        window.getComputedStyle(toast).opacity;
+        toast.classList.add("show");
+        setTimeout((function() {
+            toast.classList.remove("show");
+            setTimeout((function() {
+                toast.remove();
+            }), 300);
+        }), duration);
+    };
+    addToastStyles();
     var getRandomColor = function() {
         var letters = "0123456789ABCDEF";
         var color = "#";
@@ -78,6 +118,62 @@
         style.appendChild(document.createTextNode(cssStyle));
         theHead.appendChild(style);
     };
+    var getFormData = function(target, targetKey) {
+        var formData = new FormData;
+        if (Array.isArray(target)) {
+            target.forEach((function(item, index) {
+                Object.entries(item).forEach((function(_a) {
+                    var key = _a[0], value = _a[1];
+                    if (Array.isArray(value)) {
+                        value.forEach((function(subValue, subIndex) {
+                            formData.append("".concat(targetKey, "[").concat(index, "][").concat(key, "][").concat(subIndex, "]"), subValue);
+                        }));
+                    } else if (value instanceof Object && !(value instanceof File)) {
+                        formData.append("".concat(targetKey, "[").concat(index, "][").concat(key, "]"), JSON.stringify(value));
+                    } else {
+                        formData.append("".concat(targetKey, "[").concat(index, "][").concat(key, "]"), value);
+                    }
+                }));
+            }));
+        } else {
+            Object.entries(target).forEach((function(_a) {
+                var key = _a[0], value = _a[1];
+                formData.append(key, value);
+            }));
+        }
+        return formData;
+    };
+    var requestMethod = function(url, params, method, headers) {
+        if (url === void 0) {
+            url = "";
+        }
+        if (params === void 0) {
+            params = {};
+        }
+        if (method === void 0) {
+            method = "POST";
+        }
+        if (headers === void 0) {
+            headers = {
+                "Content-Type": "application/json"
+            };
+        }
+        return new Promise((function(resolve, reject) {
+            fetch(url, {
+                method: method,
+                headers: headers,
+                body: params
+            }).then((function(response) {
+                return response.json();
+            })).then((function(data) {
+                resolve(data);
+                console.error("POST 请求成功:", data);
+            })).catch((function(error) {
+                reject(error);
+                console.error("POST 请求失败:", error);
+            }));
+        }));
+    };
     var sendCallback = function(xhr, domain, requestUrl, cb) {
         if (domain === void 0) {
             domain = "";
@@ -128,86 +224,7 @@
             oldSend.apply(this, arguments);
         };
     };
-    var requestMethod = function(url, params, method, headers) {
-        if (url === void 0) {
-            url = "";
-        }
-        if (params === void 0) {
-            params = {};
-        }
-        if (method === void 0) {
-            method = "POST";
-        }
-        if (headers === void 0) {
-            headers = {
-                "Content-Type": "application/json"
-            };
-        }
-        return new Promise((function(resolve, reject) {
-            fetch(url, {
-                method: method,
-                headers: headers,
-                body: params
-            }).then((function(response) {
-                return response.json();
-            })).then((function(data) {
-                resolve(data);
-                console.error("POST 请求成功:", data);
-            })).catch((function(error) {
-                reject(error);
-                console.error("POST 请求失败:", error);
-            }));
-        }));
-    };
-    var getFormData = function(target, targetKey) {
-        var formData = new FormData;
-        if (Array.isArray(target)) {
-            target.forEach((function(item, index) {
-                Object.entries(item).forEach((function(_a) {
-                    var key = _a[0], value = _a[1];
-                    if (Array.isArray(value)) {
-                        value.forEach((function(subValue, subIndex) {
-                            formData.append("".concat(targetKey, "[").concat(index, "][").concat(key, "][").concat(subIndex, "]"), subValue);
-                        }));
-                    } else if (value instanceof Object && !(value instanceof File)) {
-                        formData.append("".concat(targetKey, "[").concat(index, "][").concat(key, "]"), JSON.stringify(value));
-                    } else {
-                        formData.append("".concat(targetKey, "[").concat(index, "][").concat(key, "]"), value);
-                    }
-                }));
-            }));
-        } else {
-            Object.entries(target).forEach((function(_a) {
-                var key = _a[0], value = _a[1];
-                formData.append(key, value);
-            }));
-        }
-        return formData;
-    };
-    var addToastStyles = function() {
-        var style = document.createElement("style");
-        style.innerHTML = "\n    .gm-toast {\n      position: fixed;\n      top: 0;\n      left: 50%;\n      transform: translateX(-50%);\n      background-color: rgba(0, 0, 0, 0.7);\n      color: #fff;\n      padding: 10px 20px;\n      border-radius: 5px;\n      font-size: 14px;\n      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);\n      z-index: 9999;\n      opacity: 0;\n      white-space: nowrap;\n      transition: all 0.3s ease, transform 0.3s ease;\n    }\n    .gm-toast.show {\n      opacity: 1;\n      top: 10vh;\n      transform: translate(-50%, 0);\n    }\n  ";
-        document.head.appendChild(style);
-    };
-    var showToast = function(message, duration) {
-        if (duration === void 0) {
-            duration = 3e3;
-        }
-        var toast = document.createElement("div");
-        toast.className = "gm-toast";
-        toast.textContent = message;
-        document.body.appendChild(toast);
-        window.getComputedStyle(toast).opacity;
-        toast.classList.add("show");
-        setTimeout((function() {
-            toast.classList.remove("show");
-            setTimeout((function() {
-                toast.remove();
-            }), 300);
-        }), duration);
-    };
-    addToastStyles();
-    var toast = showToast;
+    var toast = debounce(showToast, 200);
     var app_id = window.__app_id || window.APPID || "";
     var url = window.location.href;
     var liveId = "";
@@ -231,7 +248,7 @@
         path: "https://admin.xiaoe-tech.com/t/live#/detail?id=live_id&tab=basicInfo"
     } ];
     var getShowItem = function() {
-        if (url.includes("/live") && url.includes("id=")) {
+        if (url.includes("admin") && url.includes("/live") && url.includes("id=")) {
             liveId = url.match(/[?&]id=(l_.*?)(&|$)/)[1];
             var salesItem = {
                 name: "当前中控台直播间",
@@ -291,17 +308,17 @@
                         requestMethod("https://admin.xiaoe-tech.com/alive_b/save_added_guest", addedParams, "POST", {}).then((function(res) {
                             var code = res.code, msg = res.msg;
                             if (code === 0) {
-                                toast("添加成功");
+                                showToast("添加成功");
                             } else {
-                                toast(msg || "添加失败");
+                                showToast(msg || "添加失败");
                             }
                         }));
                     } else {
-                        toast(msg || "获取已添加讲师列表失败");
+                        showToast(msg || "获取已添加讲师列表失败");
                     }
                 }));
             } else {
-                toast(msg || searchData.length === 0 ? "店铺无该讲师，请自行邀请" : "获取讲师列表失败");
+                showToast(msg || searchData.length === 0 ? "店铺无该讲师，请自行邀请" : "获取讲师列表失败");
             }
         }));
     };
@@ -312,11 +329,11 @@
         requestMethod("https://admin.xiaoe-tech.com/alive_b/get_added_guest_list", getParams, "POST", {}).then((function(res) {
             var code = res.code, searchData = res.data, msg = res.msg;
             if (code === 0) {
-                var deleteList_1 = searchData.filter((function(item) {
+                var deleteList = searchData.filter((function(item) {
                     return item.user_name.includes(searchName);
                 }));
-                if (deleteList_1.length === 0) toast("该直播间没有相关讲师可进行移除");
-                deleteList_1.forEach((function(item, index) {
+                if (deleteList.length === 0) showToast("该直播间没有相关讲师可进行移除");
+                deleteList.forEach((function(item, index) {
                     var user_id = item.user_id, id = item.id;
                     var getGuestParams = getFormData({
                         token: id,
@@ -326,14 +343,14 @@
                     requestMethod("https://admin.xiaoe-tech.com/alive_b/delete_added_guest", getGuestParams, "POST", {}).then((function(res) {
                         var code = res.code, msg = res.msg;
                         if (code === 0) {
-                            if (index === deleteList_1.length - 1) toast("移除成功");
+                            toast("移除成功");
                         } else {
-                            toast(msg || "移除失败");
+                            showToast(msg || "移除失败");
                         }
                     }));
                 }));
             } else {
-                toast(msg || "获取讲师列表失败");
+                showToast(msg || "获取讲师列表失败");
             }
         }));
     };

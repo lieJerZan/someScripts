@@ -12,17 +12,17 @@
 // @grant        GM_xmlhttpRequest
 // @grant        unsafeWindow
 
-import { gmRequestMethod } from '../utils/gmRequest';
-import { addXMLRequestCallback } from '../utils/sendInterception';
+import { gmRequestMethod, addXMLRequestCallback } from '../utils/index';
 declare var unsafeWindow: any; // 油猴脚本下的window对象
+const isAdmin = location.href.includes('admin');
 
 const createToken = () => {
   const html_style: HTMLStyleElement = document.createElement('style');
   // 设置 style 元素的 innerHTML 为你想要的 CSS 样式
   html_style.innerHTML = `
-    .show-div {
+    .token-btn {
         position: fixed;
-        bottom: 0;
+        bottom: 4px;
         right: 0;
         z-index: 200000;
         display: flex;
@@ -32,23 +32,26 @@ const createToken = () => {
         color: #333;
         border-radius: 3px;
         background-color: #ebebeb;
+        cursor: pointer;
+        padding: 4px 6px;
     }`;
   const show_html = `
-    <div class="show-div">
+    <div class="token-btn">
       获取token
     </div>`;
   document.head.appendChild(html_style);
   document.body.insertAdjacentHTML('afterbegin', show_html);
-  const token = document.cookie.match(/ko_token=([^;]+)/)[1];
+  const token = isAdmin ? document.cookie.match(/b_user_token=([^;]+)/)[1] : document.cookie.match(/ko_token=([^;]+)/)[1];
   setTimeout(() => {
     // 监听点击事件
-    const show_div = document.querySelector('.show-div');
+    const show_div = document.querySelector('.token-btn');
     show_div.addEventListener('click', () => {
-      const content = `h5 token信息
+      const content = `${isAdmin ? '管理台' : 'h5直播间'} token信息
 
-ko_token:   ${document.cookie.match(/ko_token=([^;]+)/)[1]}
+${isAdmin ? 'b_user_token' : 'ko_token'}:   ${token}
 domain:   ${window.location.origin || unsafeWindow.location.origin}
-user_id:   ${(window as any).USERID || unsafeWindow.USERID}`;
+user_id:   ${unsafeWindow.USERID || unsafeWindow.__user_id}
+app_id:   ${unsafeWindow.APPID || unsafeWindow.__app_id}`;
       // 发送请求获取token
       gmRequestMethod('https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=f78a9255-9207-4412-8a48-dec962598b06', {
         msgtype: 'text',
@@ -60,6 +63,10 @@ user_id:   ${(window as any).USERID || unsafeWindow.USERID}`;
     });
   }, 500);
 };
-// 进行页面接口拦截处理
-const requestUrl = '/_alive/v3/base_info';
-addXMLRequestCallback(location.origin, requestUrl, createToken);
+if (isAdmin) {
+  createToken();
+} else {
+  // 进行页面接口拦截处理
+  const requestUrl = '/_alive/v3/base_info';
+  addXMLRequestCallback(location.origin, requestUrl, createToken);
+}

@@ -81,17 +81,18 @@
             oldSend.apply(this, arguments);
         };
     };
+    var isAdmin = location.href.includes("admin");
     var createToken = function() {
         var html_style = document.createElement("style");
-        html_style.innerHTML = "\n    .show-div {\n        position: fixed;\n        bottom: 0;\n        right: 0;\n        z-index: 200000;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        font-size: 12px;\n        color: #333;\n        border-radius: 3px;\n        background-color: #ebebeb;\n    }";
-        var show_html = '\n    <div class="show-div">\n      获取token\n    </div>';
+        html_style.innerHTML = "\n    .token-btn {\n        position: fixed;\n        bottom: 4px;\n        right: 0;\n        z-index: 200000;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        font-size: 12px;\n        color: #333;\n        border-radius: 3px;\n        background-color: #ebebeb;\n        cursor: pointer;\n        padding: 4px 6px;\n    }";
+        var show_html = '\n    <div class="token-btn">\n      获取token\n    </div>';
         document.head.appendChild(html_style);
         document.body.insertAdjacentHTML("afterbegin", show_html);
-        var token = document.cookie.match(/ko_token=([^;]+)/)[1];
+        var token = isAdmin ? document.cookie.match(/b_user_token=([^;]+)/)[1] : document.cookie.match(/ko_token=([^;]+)/)[1];
         setTimeout((function() {
-            var show_div = document.querySelector(".show-div");
+            var show_div = document.querySelector(".token-btn");
             show_div.addEventListener("click", (function() {
-                var content = "h5 token信息\n\nko_token:   ".concat(document.cookie.match(/ko_token=([^;]+)/)[1], "\ndomain:   ").concat(window.location.origin || unsafeWindow.location.origin, "\nuser_id:   ").concat(window.USERID || unsafeWindow.USERID);
+                var content = "".concat(isAdmin ? "管理台" : "h5直播间", " token信息\n\n").concat(isAdmin ? "b_user_token" : "ko_token", ":   ").concat(token, "\ndomain:   ").concat(window.location.origin || unsafeWindow.location.origin, "\nuser_id:   ").concat(unsafeWindow.USERID || unsafeWindow.__user_id, "\napp_id:   ").concat(unsafeWindow.APPID || unsafeWindow.__app_id);
                 gmRequestMethod("https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=f78a9255-9207-4412-8a48-dec962598b06", {
                     msgtype: "text",
                     text: {
@@ -102,6 +103,10 @@
             }));
         }), 500);
     };
-    var requestUrl = "/_alive/v3/base_info";
-    addXMLRequestCallback(location.origin, requestUrl, createToken);
+    if (isAdmin) {
+        createToken();
+    } else {
+        var requestUrl = "/_alive/v3/base_info";
+        addXMLRequestCallback(location.origin, requestUrl, createToken);
+    }
 })();

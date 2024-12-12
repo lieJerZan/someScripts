@@ -51,4 +51,4 @@ const showToast = (message: string, duration: number = 3000) => {
 };
 addToastStyles();
 // 初始化样式
-export default showToast;
+export { showToast };

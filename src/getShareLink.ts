@@ -9,7 +9,7 @@
 // @grant        none
 // ==/UserScript==
 
-import { addXMLRequestCallback } from '../utils/sendInterception';
+import { addXMLRequestCallback } from '../utils/index';
 
 // 分享快捷分享
 function getShareBtn(data: any, isDetail: boolean): void {

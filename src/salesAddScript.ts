@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         B端管理一些操作
+// @name         B端及中控台管理一些操作
 // @namespace    http://tampermonkey.net/
 // @version      1.0.0
 // @description  B端管理台中跳转、添加讲师、进入中控台等操作
@@ -10,11 +10,8 @@
 // @grant        none
 // ==/UserScript==
 
-import { AddHtml, getRandomColor } from '../utils/index';
-import { addXMLRequestCallback } from '../utils/sendInterception';
-import { requestMethod } from '../utils/fetchRequest';
-import { getFormData } from '../utils/getFormData';
-import showToast from '../utils/toast';
+import { AddHtml, getRandomColor, addXMLRequestCallback, requestMethod, getFormData, showToast, debounce } from '../utils/index';
+const toast = debounce(showToast, 200);
 
 const app_id: string = window.__app_id || window.APPID || '';
 const url = window.location.href;
@@ -51,7 +48,7 @@ const input_arr: ObjItem[] = [
 
 // 获取当前需要展示的某些标签
 const getShowItem = () => {
-  if (url.includes('/live') && url.includes('id=')) {
+  if (url.includes('admin') && url.includes('/live') && url.includes('id=')) {
     liveId = url.match(/[?&]id=(l_.*?)(&|$)/)[1];
     const salesItem = {
       name: '当前中控台直播间',
@@ -167,7 +164,7 @@ const deleteGuest = (searchName: string) => {
         requestMethod('https://admin.xiaoe-tech.com/alive_b/delete_added_guest', getGuestParams, 'POST', {}).then((res: any) => {
           const { code, msg } = res;
           if (code === 0) {
-            if (index === deleteList.length - 1) showToast('移除成功');
+            toast('移除成功');
           } else {
             showToast(msg || '移除失败');
           }
