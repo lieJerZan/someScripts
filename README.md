@@ -23,8 +23,8 @@
 ├── dist                    // 编译产物
 ├── node_modules            // 项目依赖
 ├── src                     // 项目代码
-├── utils                   // 通用工具代码
-│   └── index.js
+│   ├── scripts             // 脚本代码
+│   └── utils               // 工具代码
 ├── .gitignore
 ├── .prettierrc
 ├── package.json

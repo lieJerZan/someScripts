@@ -1,4 +1,4 @@
-import { AddHtml } from '../utils/index';
+import { AddHtml } from '@/utils';
 
 const obj_arr: ObjItem[] = [
   { name: '灰度查询', path: 'https://ops.xiaoe-tools.com/#/ops_tools/codegray/namemanage' },

@@ -10,7 +10,7 @@
 // @grant        none
 // ==/UserScript==
 
-import { AddHtml, getRandomColor, addXMLRequestCallback, requestMethod, getFormData, showToast, debounce } from '../utils/index';
+import { AddHtml, getRandomColor, addXMLRequestCallback, requestMethod, getFormData, showToast, debounce } from '@/utils';
 const toast = debounce(showToast, 200);
 
 const app_id: string = window.__app_id || window.APPID || '';

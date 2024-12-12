@@ -1,4 +1,4 @@
-import { AddHtml } from '../utils/index';
+import { AddHtml } from '@/utils';
 // 标签类
 const obj_arr: ObjItem[] = [
   {

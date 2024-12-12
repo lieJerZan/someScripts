@@ -12,7 +12,7 @@
 // @grant        GM_xmlhttpRequest
 // @grant        unsafeWindow
 
-import { gmRequestMethod, addXMLRequestCallback } from '../utils/index';
+import { gmRequestMethod, addXMLRequestCallback } from '@/utils';
 declare var unsafeWindow: any; // 油猴脚本下的window对象
 const isAdmin = location.href.includes('admin');
 

@@ -1,4 +1,4 @@
-import { AddHtml } from '../utils/index';
+import { AddHtml } from '@/utils';
 
 const baseUrl: string = 'https://talkcheap.xiaoeknow.com';
 
