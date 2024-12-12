@@ -11,15 +11,12 @@ function getFiles(dir) {
     .filter((file) => file.isFile())
     .map((file) => {
       const filePath = path.resolve(dir, file.name).split('someScripts')[1].replace(/\\/g, '/');
-      // 过滤掉非script目录下的文件
-      if (filePath.includes('script/')) {
-        const key = filePath.split('/')[filePath.split('/').length - 1].split('.')[0];
-        entryObj[key] = `.${filePath.replace(/\\/g, '/')}`;
-      }
+      const key = filePath.split('/')[filePath.split('/').length - 1].split('.')[0];
+      entryObj[key] = `.${filePath.replace(/\\/g, '/')}`;
     });
   return entryObj;
 }
-const entryName = getFiles('./src');
+const entryName = getFiles('./src/scripts');
 
 const plugins = [new CleanWebpackPlugin()];
 // 包分析插件
@@ -44,9 +41,6 @@ module.exports = {
       {
         test: /\.tsx?$/,
         use: 'ts-loader',
-        options: {
-          configFile: path.resolve(__dirname, 'tsconfig.json') // 指定配置文件路径
-        },
         exclude: /node_modules/
       },
       {

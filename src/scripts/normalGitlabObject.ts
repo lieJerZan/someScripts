@@ -1,3 +1,14 @@
+// ==UserScript==
+// @name         gitlab的常用项目列表
+// @namespace    http://tampermonkey.net/
+// @version      1.0.0
+// @description  小鹅通中gitlab常用项目
+// @author       You
+// @match        https://talkcheap.xiaoeknow.com/*
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=xiaoeknow.com
+// @grant        none
+// ==/UserScript==
+
 import { AddHtml } from '@/utils';
 
 const baseUrl: string = 'https://talkcheap.xiaoeknow.com';

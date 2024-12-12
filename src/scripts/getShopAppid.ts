@@ -1,3 +1,14 @@
+// ==UserScript==
+// @name         展示店铺标签app_id
+// @namespace    http://tampermonkey.net/
+// @version      1.0.0
+// @description  展示小鹅通b端列表的appid-勿外传
+// @author       You
+// @match        https://admin.xiaoe-tech.com/t/account/muti_index
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=xiaoe-tech.com
+// @grant        none
+// ==/UserScript==
+
 let fnTimer: NodeJS.Timeout | null = null;
 
 // 由于渲染时机问题，做成定时器获取

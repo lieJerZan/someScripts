@@ -1,6 +1,35 @@
+// ==UserScript==
+// @name         npm包及跳转cnpm
+// @namespace    http://tampermonkey.net/
+// @version      1.0.0
+// @description  npm及cnpm上的一些包
+// @author       You
+// @match        https://www.npmjs.com/*
+// @match        https://www.npmmirror.com/*
+// @match        http://111.230.199.61/*
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=npmjs.com
+// @grant        none
+// ==/UserScript==
+
 import { AddHtml } from '@/utils';
 // 标签类
 const obj_arr: ObjItem[] = [
+  {
+    name: 'live-marketing',
+    path: 'http://111.230.199.61:6999/package/@xiaoe/live-marketing'
+  },
+  {
+    name: 'live-c-marketing',
+    path: 'http://111.230.199.61:6999/package/@xiaoe/live-c-marketing'
+  },
+  {
+    name: 'live-mp-mkt',
+    path: 'http://111.230.199.61:6999/package/@xiaoe/live_mp_mkt'
+  },
+  {
+    name: 'live-player',
+    path: 'http://111.230.199.61:6999/package/@xiaoe/live-player'
+  },
   {
     name: 'xiaoe_mp_npm(npm)',
     path: 'https://www.npmjs.com/package/xiaoe_mp_npm'
@@ -8,14 +37,6 @@ const obj_arr: ObjItem[] = [
   {
     name: 'xiaoe_mp_npm(cnpm)',
     path: 'https://www.npmmirror.com/package/xiaoe_mp_npm'
-  },
-  {
-    name: 'live_mp_mkt(npm)',
-    path: 'https://www.npmjs.com/package/live_mp_mkt'
-  },
-  {
-    name: 'live_mp_mkt(cnpm)',
-    path: 'https://www.npmmirror.com/package/live_mp_mkt'
   },
   {
     name: 'live-mp-comp(npm)',

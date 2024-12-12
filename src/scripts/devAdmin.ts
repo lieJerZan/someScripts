@@ -1,3 +1,15 @@
+// ==UserScript==
+// @name         o端的一些路径
+// @namespace    http://tampermonkey.net/
+// @version      1.0.0
+// @description  o端的路径
+// @author       You
+// @match        https://ops.xiaoe-tools.com/*
+// @match        https://super.xiaoe-tech.com/*
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=xiaoe-tools.com
+// @grant        none
+// ==/UserScript==
+
 import { AddHtml } from '@/utils';
 
 const obj_arr: ObjItem[] = [
