@@ -124,6 +124,15 @@
     }, {
         name: "xiaoe_mp_npm",
         path: "".concat(baseUrl, "/XiaoeFE/xiaoe_mp_npm")
+    }, {
+        name: "data_big_screen",
+        path: "".concat(baseUrl, "/dataCenter/DataFe/data_big_screen")
+    }, {
+        name: "micro_live_analysis",
+        path: "".concat(baseUrl, "/dataCenter/micro_live_analysis")
+    }, {
+        name: "data_analysis",
+        path: "".concat(baseUrl, "/XiaoeFE/data_analysis")
     } ];
     AddHtml({
         obj_arr: obj_arr

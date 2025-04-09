@@ -73,6 +73,18 @@ const obj_arr: ObjItem[] = [
   {
     name: 'xiaoe_mp_npm',
     path: `${baseUrl}/XiaoeFE/xiaoe_mp_npm`
+  },
+  {
+    name: 'data_big_screen',
+    path: `${baseUrl}/dataCenter/DataFe/data_big_screen`
+  },
+  {
+    name: 'micro_live_analysis',
+    path: `${baseUrl}/dataCenter/micro_live_analysis`
+  },
+  {
+    name: 'data_analysis',
+    path: `${baseUrl}/XiaoeFE/data_analysis`
   }
 ];
 
