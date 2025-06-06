@@ -1,16 +1,21 @@
 //  油猴规则及依赖
 // @name         获取token信息
 // @namespace    http://tampermonkey.net/
-// @version      1.0.0
-// @description  简单添加showVconsole的标识
+// @version      1.0.1
+// @description  获取小鹅通b端、c端的token信息
 // @author       You
+// @match        *://*.h5.xiaoeknow.com/*
 // @match        *://*.h5.xiaoeknow.com/v2/course/alive/*
 // @match        *://*.h5.xiaoeknow.com/v3/course/alive/*
 // @match        *://*.xet.xiaoetong.com/v2/course/alive/*
 // @match        *://*.xet.xiaoetong.com/v3/course/alive/*
+// @match        *://*.xet.citv.cn/v3/course/alive/*
+// @match        *://admin.xiaoe-tech.com/*
 // @icon         https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Circle-icons-tools.svg/2048px-Circle-icons-tools.svg.png
 // @grant        GM_xmlhttpRequest
 // @grant        unsafeWindow
+// @downloadURL https://update.greasyfork.org/scripts/512918/%E8%8E%B7%E5%8F%96h5showVconsole.user.js
+// @updateURL https://update.greasyfork.org/scripts/512918/%E8%8E%B7%E5%8F%96h5showVconsole.meta.js
 
 import { gmRequestMethod, addXMLRequestCallback } from '@/utils';
 declare var unsafeWindow: any; // 油猴脚本下的window对象
