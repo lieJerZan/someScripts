@@ -88,7 +88,7 @@
             }
         }), 1e3);
     }
-    var isDetail = window.location.href.includes("detail");
+    var isDetail = window.location.href.includes("id");
     var domain = "https://admin.xiaoe-tech.com";
     var requestUrl = isDetail ? "/alive_b/alive_rough_info" : "/xe.live.bff_b/manage/list/1.0.0";
     addXMLRequestCallback(domain, requestUrl, (function(xhr) {

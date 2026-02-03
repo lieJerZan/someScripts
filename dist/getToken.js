@@ -31,68 +31,72 @@
             }
         }));
     };
-    var sendCallback = function(xhr, domain, requestUrl, cb) {
-        if (domain === void 0) {
-            domain = "";
-        }
-        if (requestUrl === void 0) {
-            requestUrl = "";
-        }
-        if (cb === void 0) {
-            cb = function() {};
-        }
-        xhr.addEventListener("load", (function() {
-            if (xhr.readyState == 4 && xhr.status == 200) {
-                var url = xhr.responseURL.split(domain)[1];
-                var routerUrl = (url === null || url === void 0 ? void 0 : url.includes("?")) ? url.split("?")[0] : url;
-                switch (routerUrl) {
-                  case requestUrl:
-                    cb(xhr);
-                    break;
-
-                  default:
-                    break;
-                }
-            }
-        }));
-        xhr.addEventListener("progress", (function() {}));
-    };
-    var xhrCallbacks = null;
-    var addXMLRequestCallback = function(domain, requestUrl, cb) {
-        if (domain === void 0) {
-            domain = "";
-        }
-        if (requestUrl === void 0) {
-            requestUrl = "";
-        }
-        if (cb === void 0) {
-            cb = function() {};
-        }
-        xhrCallbacks = function(xhr) {
-            sendCallback(xhr, domain, requestUrl, cb);
-        };
-        var oldSend = function() {};
-        oldSend = XMLHttpRequest.prototype.send;
-        XMLHttpRequest.prototype.send = function(body) {
-            this.requestBody = body;
-            if (xhrCallbacks) {
-                xhrCallbacks(this);
-            }
-            oldSend.apply(this, arguments);
-        };
-    };
     var isAdmin = location.href.includes("admin");
     var createToken = function() {
         var html_style = document.createElement("style");
-        html_style.innerHTML = "\n    .token-btn {\n        position: fixed;\n        bottom: 4px;\n        right: 0;\n        z-index: 200000;\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        font-size: 12px;\n        color: #333;\n        border-radius: 3px;\n        background-color: #ebebeb;\n        cursor: pointer;\n        padding: 4px 6px;\n    }";
+        html_style.innerHTML = "\n    .token-btn {\n        position: fixed;\n        bottom: 4px;\n        right: 0;\n        z-index: 200000;\n        display: flex;\n        align-items: center;\n        font-size: 12px;\n        color: #fff;\n        border-radius: 3px;\n        background-color: #1472ff;\n        cursor: pointer;\n        white-space: nowrap;\n        padding: 4px 6px;\n        transition: all 0.3s ease-in-out;\n        box-shadow: 0 0 2px 3px rgba(20, 114, 255, 0.2);\n        animation: pulse 1.6s infinite;\n    }\n    @keyframes pulse {\n      0% {\n        box-shadow: 0 0 2px 3px rgba(20, 114, 255, 0.2);\n      }\n      50% {\n        box-shadow: 0 0 2px 8px rgba(20, 114, 255, 0.6);\n      }\n      100% {\n        box-shadow: 0 0 2px 3px rgba(20, 114, 255, 0.2);\n      }\n    }";
         var show_html = '\n    <div class="token-btn">\n      获取token\n    </div>';
         document.head.appendChild(html_style);
         document.body.insertAdjacentHTML("afterbegin", show_html);
         var token = isAdmin ? document.cookie.match(/b_user_token=([^;]+)/)[1] : document.cookie.match(/ko_token=([^;]+)/)[1];
         setTimeout((function() {
+            var _a;
             var show_div = document.querySelector(".token-btn");
-            show_div.addEventListener("click", (function() {
-                var content = "".concat(isAdmin ? "管理台" : "h5直播间", " token信息\n\n").concat(isAdmin ? "b_user_token" : "ko_token", ":   ").concat(token, "\ndomain:   ").concat(window.location.origin || unsafeWindow.location.origin, "\nuser_id:   ").concat(unsafeWindow.USERID || unsafeWindow.__user_id, "\napp_id:   ").concat(unsafeWindow.APPID || unsafeWindow.__app_id);
+            var isDragging = false;
+            var startX = 0;
+            var startY = 0;
+            var offsetX = 0;
+            var offsetY = 0;
+            function startDrag(x, y) {
+                startX = x;
+                startY = y;
+                offsetX = x - show_div.offsetLeft;
+                offsetY = y - show_div.offsetTop;
+                isDragging = true;
+                show_div.style.transition = "none";
+                document.body.style.userSelect = "none";
+            }
+            function doDrag(x, y) {
+                if (!isDragging) return;
+                show_div.style.left = x - offsetX + "px";
+                show_div.style.top = y - offsetY + "px";
+                show_div.style.right = "auto";
+                show_div.style.bottom = "auto";
+                show_div.style.position = "fixed";
+            }
+            function endDrag(x, y) {
+                document.body.style.userSelect = "";
+                isDragging = false;
+                show_div.style.transition = "all 0.3s ease-in-out";
+            }
+            show_div.addEventListener("mousedown", (function(e) {
+                return startDrag(e.clientX, e.clientY);
+            }));
+            document.addEventListener("mousemove", (function(e) {
+                return doDrag(e.clientX, e.clientY);
+            }));
+            document.addEventListener("mouseup", (function(e) {
+                return endDrag(e.clientX, e.clientY);
+            }));
+            show_div.addEventListener("touchstart", (function(e) {
+                var t = e.touches[0];
+                startDrag(t.clientX, t.clientY);
+            }));
+            document.addEventListener("touchmove", (function(e) {
+                var t = e.touches[0];
+                doDrag(t.clientX, t.clientY);
+            }));
+            document.addEventListener("touchend", (function(e) {
+                var t = e.changedTouches[0];
+                endDrag(t.clientX, t.clientY);
+            }));
+            var alive_id = (_a = window.location.href.match(/l_[a-zA-Z0-9]+/)) !== null && _a !== void 0 ? _a : "null";
+            show_div.addEventListener("click", (function(e) {
+                var moved = Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY);
+                if (!isDragging && moved > 2) {
+                    return;
+                }
+                var content = "".concat(isAdmin ? "管理台" : "h5直播间", " token信息\n\n").concat(isAdmin ? "b_user_token" : "ko_token", ":   ").concat(token, "\ndomain:   ").concat(window.location.origin || unsafeWindow.location.origin, "\nuser_id:   ").concat(unsafeWindow.USERID || unsafeWindow.__user_id, "\napp_id:   ").concat(unsafeWindow.APPID || unsafeWindow.__app_id, "\nalive_id:   ").concat(alive_id);
                 gmRequestMethod("https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=f78a9255-9207-4412-8a48-dec962598b06", {
                     msgtype: "text",
                     text: {
@@ -103,10 +107,5 @@
             }));
         }), 500);
     };
-    if (isAdmin) {
-        createToken();
-    } else {
-        var requestUrl = "/_alive/v3/base_info";
-        addXMLRequestCallback(location.origin, requestUrl, createToken);
-    }
+    createToken();
 })();

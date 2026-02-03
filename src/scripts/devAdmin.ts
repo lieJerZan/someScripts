@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         o端的一些路径
+// @name         o端的操作
 // @namespace    http://tampermonkey.net/
 // @version      1.0.0
 // @description  o端的路径

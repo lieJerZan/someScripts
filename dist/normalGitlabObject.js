@@ -131,6 +131,15 @@
         name: "micro_live_analysis",
         path: "".concat(baseUrl, "/dataCenter/micro_live_analysis")
     }, {
+        name: "live-admin-marketing-component",
+        path: "".concat(baseUrl, "/AliveDev/live-admin-marketing-component")
+    }, {
+        name: "live_integration_management",
+        path: "".concat(baseUrl, "/dataCenter/DataFe/live_integration_management")
+    }, {
+        name: "live-h5-app-components",
+        path: "".concat(baseUrl, "/AliveDev/live-h5-app-components")
+    }, {
         name: "data_analysis",
         path: "".concat(baseUrl, "/XiaoeFE/data_analysis")
     } ];

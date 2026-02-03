@@ -72,7 +72,7 @@ function getShareBtn(data: any, isDetail: boolean): void {
 }
 
 // 填写需要拦截接口的域名和接口名
-const isDetail = window.location.href.includes('detail');
+const isDetail = window.location.href.includes('id');
 const domain: string = 'https://admin.xiaoe-tech.com';
 const requestUrl: string = isDetail ? '/alive_b/alive_rough_info' : '/xe.live.bff_b/manage/list/1.0.0';
 

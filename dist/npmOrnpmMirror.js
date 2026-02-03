@@ -91,6 +91,9 @@
         name: "live-player",
         path: "http://111.230.199.61:6999/package/@xiaoe/live-player"
     }, {
+        name: "live-admin-marketing-npm",
+        path: "http://111.230.199.61:6999/package/@xiaoe/live-admin-marketing-npm"
+    }, {
         name: "xiaoe_mp_npm(npm)",
         path: "https://www.npmjs.com/package/xiaoe_mp_npm"
     }, {
