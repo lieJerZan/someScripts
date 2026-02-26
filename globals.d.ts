@@ -3,6 +3,9 @@ declare module '@utils/*';
 interface Window {
   __app_id?: string;
   APPID?: string;
+  wx?: {
+    CLIENT_TYPE?: string;
+  };
 }
 
 interface ObjItem {
